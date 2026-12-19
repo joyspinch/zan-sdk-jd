@@ -5,7 +5,7 @@ version = "1.0.0"
 description = "JD open platform SDK for Zan"
 author = "Zan Team"
 license = "MIT"
-capabilities = ["File", "Native", "Net"]
+capabilities = ["File", "Net"]
 
 [dependencies]
 Zan.Json = { version = "^1.0.0", source = "github:joyspinch/zan-json#main" }
