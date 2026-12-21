@@ -7,3 +7,8 @@ public class BaseAreaServiceResponse {
     public int resultCode;
     public List<string> data;
 }
+
+public class MemberTypeResponse {
+    public int typeEnum;
+    public long venderId;
+}
