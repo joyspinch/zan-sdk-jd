@@ -14,22 +14,22 @@ public class JdDmpApi {
     public JdDmpApi(JdClient client) { this.client = client; }
 
     // 执行 <c>jingdong.dmp.common.crowd.query</c>。
-    public async JdResult<JsonCommonResponseCommonCrowdQuery> CommonCrowdQueryAsync(JdRequest request) {
+    public async JdResult<JsonCommonResponseResourceList> CommonCrowdQueryAsync(JdRequest request) {
         if (request == null) { request = new JdRequest("jingdong.dmp.common.crowd.query"); }
         else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.dmp.common.crowd.query"; }
         JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<JsonCommonResponseCommonCrowdQuery>.Unwrap(raw, "data");
+        return JdResult<JsonCommonResponseResourceList>.Unwrap(raw, "data");
     }
 
     // 执行 <c>jingdong.dmp.common.smartcrowd.get</c>。
-    public async JdResult<JsonCommonResponseCommonSmartcrowdGet> CommonSmartcrowdGetAsync(JdRequest request) {
+    public async JdResult<JsonCommonResponse> CommonSmartcrowdGetAsync(JdRequest request) {
         if (request == null) { request = new JdRequest("jingdong.dmp.common.smartcrowd.get"); }
         else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.dmp.common.smartcrowd.get"; }
         JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<JsonCommonResponseCommonSmartcrowdGet>.Unwrap(raw, "data");
+        return JdResult<JsonCommonResponse>.Unwrap(raw, "data");
     }
 
-    public async JdResult<JsonCommonResponseCommonSmartcrowdGet> CommonSmartcrowdGetAsync(string accessPin, string authType) {
+    public async JdResult<JsonCommonResponse> CommonSmartcrowdGetAsync(string accessPin, string authType) {
         JdRequest req = new JdRequest("jingdong.dmp.common.smartcrowd.get");
         req.Set("accessPin", accessPin);
         req.Set("authType", authType);

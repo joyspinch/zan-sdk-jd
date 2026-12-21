@@ -14,14 +14,14 @@ public class JdCategoryApi {
     public JdCategoryApi(JdClient client) { this.client = client; }
 
     // 执行 <c>jingdong.category.read.findAttrByIdJos</c>。
-    public async JdResult<CategoryAttrJos> ReadFindAttrByIdJosAsync(JdRequest request) {
+    public async JdResult<CategoryAttr> ReadFindAttrByIdJosAsync(JdRequest request) {
         if (request == null) { request = new JdRequest("jingdong.category.read.findAttrByIdJos"); }
         else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.category.read.findAttrByIdJos"; }
         JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<CategoryAttrJos>.Unwrap(raw, "categoryAttr");
+        return JdResult<CategoryAttr>.Unwrap(raw, "categoryAttr");
     }
 
-    public async JdResult<CategoryAttrJos> ReadFindAttrByIdJosAsync(long attrId, string field) {
+    public async JdResult<CategoryAttr> ReadFindAttrByIdJosAsync(long attrId, string field) {
         JdRequest req = new JdRequest("jingdong.category.read.findAttrByIdJos");
         req.SetLong("attrId", attrId);
         req.Set("field", field);

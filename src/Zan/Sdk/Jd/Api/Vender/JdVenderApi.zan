@@ -92,14 +92,14 @@ public class JdVenderApi {
     }
 
     // 执行 <c>jingdong.vender.shopcategory.getShopCategorysByVenderId</c>。
-    public async JdResult<ShopCategoryResult> ShopcategoryGetShopCategorysByVenderIdAsync(JdRequest request) {
+    public async JdResult<CategoryResult> ShopcategoryGetShopCategorysByVenderIdAsync(JdRequest request) {
         if (request == null) { request = new JdRequest("jingdong.vender.shopcategory.getShopCategorysByVenderId"); }
         else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.vender.shopcategory.getShopCategorysByVenderId"; }
         JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<ShopCategoryResult>.Unwrap(raw, "getshopcategorysbyvenderid_result");
+        return JdResult<CategoryResult>.Unwrap(raw, "getshopcategorysbyvenderid_result");
     }
 
-    public async JdResult<ShopCategoryResult> ShopcategoryGetShopCategorysByVenderIdAsync() {
+    public async JdResult<CategoryResult> ShopcategoryGetShopCategorysByVenderIdAsync() {
         return await this.ShopcategoryGetShopCategorysByVenderIdAsync(new JdRequest("jingdong.vender.shopcategory.getShopCategorysByVenderId"));
     }
 
