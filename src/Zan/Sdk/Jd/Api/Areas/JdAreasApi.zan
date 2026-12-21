@@ -3,6 +3,7 @@
 using System;
 using Zan.Json;
 using Zan.Sdk.Jd;
+using Zan.Sdk.Jd.Models;
 
 namespace Zan.Sdk.Jd.Api.Areas;
 
@@ -13,19 +14,29 @@ public class JdAreasApi {
     public JdAreasApi(JdClient client) { this.client = client; }
 
     // 执行 <c>jingdong.areas.city.get</c>。
-    public async AreasCityGetResponse CityGetAsync(AreasCityGetRequest request) {
-        JdResponse raw = await this.client.ExecuteAsync(request.Raw());
-        AreasCityGetResponse result = Json.Deserialize<AreasCityGetResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+    public async JdResult<BaseAreaServiceResponse> CityGetAsync(JdRequest request) {
+        if (request == null) { request = new JdRequest("jingdong.areas.city.get"); }
+        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.areas.city.get"; }
+        JdResponse raw = await this.client.ExecuteAsync(request);
+        return JdResult<BaseAreaServiceResponse>.Unwrap(raw, "baseAreaServiceResponse");
+    }
+
+    public async JdResult<BaseAreaServiceResponse> CityGetAsync(int parentId) {
+        JdRequest req = new JdRequest("jingdong.areas.city.get");
+        req.SetInt("parent_id", parentId);
+        return await this.CityGetAsync(req);
     }
 
     // 执行 <c>jingdong.areas.province.get</c>。
-    public async AreasProvinceGetResponse ProvinceGetAsync(AreasProvinceGetRequest request) {
-        JdResponse raw = await this.client.ExecuteAsync(request.Raw());
-        AreasProvinceGetResponse result = Json.Deserialize<AreasProvinceGetResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+    public async JdResult<BaseAreaServiceResponse> ProvinceGetAsync(JdRequest request) {
+        if (request == null) { request = new JdRequest("jingdong.areas.province.get"); }
+        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.areas.province.get"; }
+        JdResponse raw = await this.client.ExecuteAsync(request);
+        return JdResult<BaseAreaServiceResponse>.Unwrap(raw, "baseAreaServiceResponse");
+    }
+
+    public async JdResult<BaseAreaServiceResponse> ProvinceGetAsync() {
+        return await this.ProvinceGetAsync(new JdRequest("jingdong.areas.province.get"));
     }
 
 }

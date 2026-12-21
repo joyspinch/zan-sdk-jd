@@ -3,6 +3,7 @@
 using System;
 using Zan.Json;
 using Zan.Sdk.Jd;
+using Zan.Sdk.Jd.Models;
 
 namespace Zan.Sdk.Jd.Api.Mkt;
 
@@ -13,35 +14,54 @@ public class JdMktApi {
     public JdMktApi(JdClient client) { this.client = client; }
 
     // 执行 <c>jingdong.mkt.smartstrategy.intelligentisv.getCouponBatch</c>。
-    public async MktSmartstrategyIntelligentisvGetCouponBatchResponse SmartstrategyIntelligentisvGetCouponBatchAsync(MktSmartstrategyIntelligentisvGetCouponBatchRequest request) {
-        JdResponse raw = await this.client.ExecuteAsync(request.Raw());
-        MktSmartstrategyIntelligentisvGetCouponBatchResponse result = Json.Deserialize<MktSmartstrategyIntelligentisvGetCouponBatchResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+    public async JdResult<JsfResult> SmartstrategyIntelligentisvGetCouponBatchAsync(JdRequest request) {
+        if (request == null) { request = new JdRequest("jingdong.mkt.smartstrategy.intelligentisv.getCouponBatch"); }
+        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.mkt.smartstrategy.intelligentisv.getCouponBatch"; }
+        JdResponse raw = await this.client.ExecuteAsync(request);
+        return JdResult<JsfResult>.Unwrap(raw, "returnType");
+    }
+
+    public async JdResult<JsfResult> SmartstrategyIntelligentisvGetCouponBatchAsync(string putKey) {
+        JdRequest req = new JdRequest("jingdong.mkt.smartstrategy.intelligentisv.getCouponBatch");
+        req.Set("putKey", putKey);
+        return await this.SmartstrategyIntelligentisvGetCouponBatchAsync(req);
     }
 
     // 执行 <c>jingdong.mkt.smartstrategy.intelligentisv.getDeliveryChannel</c>。
-    public async MktSmartstrategyIntelligentisvGetDeliveryChannelResponse SmartstrategyIntelligentisvGetDeliveryChannelAsync(MktSmartstrategyIntelligentisvGetDeliveryChannelRequest request) {
-        JdResponse raw = await this.client.ExecuteAsync(request.Raw());
-        MktSmartstrategyIntelligentisvGetDeliveryChannelResponse result = Json.Deserialize<MktSmartstrategyIntelligentisvGetDeliveryChannelResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+    public async JdResult<JsfResult> SmartstrategyIntelligentisvGetDeliveryChannelAsync(JdRequest request) {
+        if (request == null) { request = new JdRequest("jingdong.mkt.smartstrategy.intelligentisv.getDeliveryChannel"); }
+        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.mkt.smartstrategy.intelligentisv.getDeliveryChannel"; }
+        JdResponse raw = await this.client.ExecuteAsync(request);
+        return JdResult<JsfResult>.Unwrap(raw, "returnType");
+    }
+
+    public async JdResult<JsfResult> SmartstrategyIntelligentisvGetDeliveryChannelAsync(string valueVal) {
+        JdRequest req = new JdRequest("jingdong.mkt.smartstrategy.intelligentisv.getDeliveryChannel");
+        req.Set("value", valueVal);
+        return await this.SmartstrategyIntelligentisvGetDeliveryChannelAsync(req);
     }
 
     // 执行 <c>jingdong.mkt.smartstrategy.intelligentisv.getISVPlanEffectList</c>。
-    public async MktSmartstrategyIntelligentisvGetISVPlanEffectListResponse SmartstrategyIntelligentisvGetISVPlanEffectListAsync(MktSmartstrategyIntelligentisvGetISVPlanEffectListRequest request) {
-        JdResponse raw = await this.client.ExecuteAsync(request.Raw());
-        MktSmartstrategyIntelligentisvGetISVPlanEffectListResponse result = Json.Deserialize<MktSmartstrategyIntelligentisvGetISVPlanEffectListResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+    public async JdResult<JsfResult> SmartstrategyIntelligentisvGetISVPlanEffectListAsync(JdRequest request) {
+        if (request == null) { request = new JdRequest("jingdong.mkt.smartstrategy.intelligentisv.getISVPlanEffectList"); }
+        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.mkt.smartstrategy.intelligentisv.getISVPlanEffectList"; }
+        JdResponse raw = await this.client.ExecuteAsync(request);
+        return JdResult<JsfResult>.Unwrap(raw, "returnType");
+    }
+
+    public async JdResult<JsfResult> SmartstrategyIntelligentisvGetISVPlanEffectListAsync(int pageNo, int pageSize) {
+        JdRequest req = new JdRequest("jingdong.mkt.smartstrategy.intelligentisv.getISVPlanEffectList");
+        req.SetInt("pageNo", pageNo);
+        req.SetInt("pageSize", pageSize);
+        return await this.SmartstrategyIntelligentisvGetISVPlanEffectListAsync(req);
     }
 
     // 执行 <c>jingdong.mkt.smartstrategy.intelligentisv.submitISVPlan</c>。
-    public async MktSmartstrategyIntelligentisvSubmitISVPlanResponse SmartstrategyIntelligentisvSubmitISVPlanAsync(MktSmartstrategyIntelligentisvSubmitISVPlanRequest request) {
-        JdResponse raw = await this.client.ExecuteAsync(request.Raw());
-        MktSmartstrategyIntelligentisvSubmitISVPlanResponse result = Json.Deserialize<MktSmartstrategyIntelligentisvSubmitISVPlanResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+    public async JdResult<JsfResult> SmartstrategyIntelligentisvSubmitISVPlanAsync(JdRequest request) {
+        if (request == null) { request = new JdRequest("jingdong.mkt.smartstrategy.intelligentisv.submitISVPlan"); }
+        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.mkt.smartstrategy.intelligentisv.submitISVPlan"; }
+        JdResponse raw = await this.client.ExecuteAsync(request);
+        return JdResult<JsfResult>.Unwrap(raw, "returnType");
     }
 
 }

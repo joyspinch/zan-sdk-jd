@@ -3,6 +3,7 @@
 using System;
 using Zan.Json;
 using Zan.Sdk.Jd;
+using Zan.Sdk.Jd.Models;
 
 namespace Zan.Sdk.Jd.Api.New;
 
@@ -13,67 +14,116 @@ public class JdNewApi {
     public JdNewApi(JdClient client) { this.client = client; }
 
     // 执行 <c>jingdong.new.ware.AttributeGroups.query</c>。
-    public async NewWareAttributeGroupsQueryResponse WareAttributeGroupsQueryAsync(NewWareAttributeGroupsQueryRequest request) {
-        JdResponse raw = await this.client.ExecuteAsync(request.Raw());
-        NewWareAttributeGroupsQueryResponse result = Json.Deserialize<NewWareAttributeGroupsQueryResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+    public async JdResult<List<string>> WareAttributeGroupsQueryAsync(JdRequest request) {
+        if (request == null) { request = new JdRequest("jingdong.new.ware.AttributeGroups.query"); }
+        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.new.ware.AttributeGroups.query"; }
+        JdResponse raw = await this.client.ExecuteAsync(request);
+        return JdResult<List<string>>.Unwrap(raw, "resultset");
+    }
+
+    public async JdResult<List<string>> WareAttributeGroupsQueryAsync(string id) {
+        JdRequest req = new JdRequest("jingdong.new.ware.AttributeGroups.query");
+        req.Set("id", id);
+        return await this.WareAttributeGroupsQueryAsync(req);
     }
 
     // 执行 <c>jingdong.new.ware.AttributeValues.query</c>。
-    public async NewWareAttributeValuesQueryResponse WareAttributeValuesQueryAsync(NewWareAttributeValuesQueryRequest request) {
-        JdResponse raw = await this.client.ExecuteAsync(request.Raw());
-        NewWareAttributeValuesQueryResponse result = Json.Deserialize<NewWareAttributeValuesQueryResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+    public async JdResult<List<string>> WareAttributeValuesQueryAsync(JdRequest request) {
+        if (request == null) { request = new JdRequest("jingdong.new.ware.AttributeValues.query"); }
+        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.new.ware.AttributeValues.query"; }
+        JdResponse raw = await this.client.ExecuteAsync(request);
+        return JdResult<List<string>>.Unwrap(raw, "resultset");
+    }
+
+    public async JdResult<List<string>> WareAttributeValuesQueryAsync(string id) {
+        JdRequest req = new JdRequest("jingdong.new.ware.AttributeValues.query");
+        req.Set("id", id);
+        return await this.WareAttributeValuesQueryAsync(req);
     }
 
     // 执行 <c>jingdong.new.ware.Attributes.query</c>。
-    public async NewWareAttributesQueryResponse WareAttributesQueryAsync(NewWareAttributesQueryRequest request) {
-        JdResponse raw = await this.client.ExecuteAsync(request.Raw());
-        NewWareAttributesQueryResponse result = Json.Deserialize<NewWareAttributesQueryResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+    public async JdResult<List<string>> WareAttributesQueryAsync(JdRequest request) {
+        if (request == null) { request = new JdRequest("jingdong.new.ware.Attributes.query"); }
+        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.new.ware.Attributes.query"; }
+        JdResponse raw = await this.client.ExecuteAsync(request);
+        return JdResult<List<string>>.Unwrap(raw, "resultset");
+    }
+
+    public async JdResult<List<string>> WareAttributesQueryAsync(string id) {
+        JdRequest req = new JdRequest("jingdong.new.ware.Attributes.query");
+        req.Set("id", id);
+        return await this.WareAttributesQueryAsync(req);
     }
 
     // 执行 <c>jingdong.new.ware.baseproduct.get</c>。
-    public async NewWareBaseproductGetResponse WareBaseproductGetAsync(NewWareBaseproductGetRequest request) {
-        JdResponse raw = await this.client.ExecuteAsync(request.Raw());
-        NewWareBaseproductGetResponse result = Json.Deserialize<NewWareBaseproductGetResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+    public async JdResult<List<string>> WareBaseproductGetAsync(JdRequest request) {
+        if (request == null) { request = new JdRequest("jingdong.new.ware.baseproduct.get"); }
+        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.new.ware.baseproduct.get"; }
+        JdResponse raw = await this.client.ExecuteAsync(request);
+        return JdResult<List<string>>.Unwrap(raw, "listproductbase_result");
+    }
+
+    public async JdResult<List<string>> WareBaseproductGetAsync(string ids, string basefields) {
+        JdRequest req = new JdRequest("jingdong.new.ware.baseproduct.get");
+        req.Set("ids", ids);
+        req.Set("basefields", basefields);
+        return await this.WareBaseproductGetAsync(req);
     }
 
     // 执行 <c>jingdong.new.ware.mobilebigfield.get</c>。
-    public async NewWareMobilebigfieldGetResponse WareMobilebigfieldGetAsync(NewWareMobilebigfieldGetRequest request) {
-        JdResponse raw = await this.client.ExecuteAsync(request.Raw());
-        NewWareMobilebigfieldGetResponse result = Json.Deserialize<NewWareMobilebigfieldGetResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+    public async JdResult<string> WareMobilebigfieldGetAsync(JdRequest request) {
+        if (request == null) { request = new JdRequest("jingdong.new.ware.mobilebigfield.get"); }
+        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.new.ware.mobilebigfield.get"; }
+        JdResponse raw = await this.client.ExecuteAsync(request);
+        return JdResult<string>.Unwrap(raw, "result");
+    }
+
+    public async JdResult<string> WareMobilebigfieldGetAsync(long skuid) {
+        JdRequest req = new JdRequest("jingdong.new.ware.mobilebigfield.get");
+        req.SetLong("skuid", skuid);
+        return await this.WareMobilebigfieldGetAsync(req);
     }
 
     // 执行 <c>jingdong.new.ware.productsortatt.get</c>。
-    public async NewWareProductsortattGetResponse WareProductsortattGetAsync(NewWareProductsortattGetRequest request) {
-        JdResponse raw = await this.client.ExecuteAsync(request.Raw());
-        NewWareProductsortattGetResponse result = Json.Deserialize<NewWareProductsortattGetResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+    public async JdResult<List<string>> WareProductsortattGetAsync(JdRequest request) {
+        if (request == null) { request = new JdRequest("jingdong.new.ware.productsortatt.get"); }
+        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.new.ware.productsortatt.get"; }
+        JdResponse raw = await this.client.ExecuteAsync(request);
+        return JdResult<List<string>>.Unwrap(raw, "resultset");
+    }
+
+    public async JdResult<List<string>> WareProductsortattGetAsync(long skuid) {
+        JdRequest req = new JdRequest("jingdong.new.ware.productsortatt.get");
+        req.SetLong("skuid", skuid);
+        return await this.WareProductsortattGetAsync(req);
     }
 
     // 执行 <c>jingdong.new.ware.sameproductskuids.query</c>。
-    public async NewWareSameproductskuidsQueryResponse WareSameproductskuidsQueryAsync(NewWareSameproductskuidsQueryRequest request) {
-        JdResponse raw = await this.client.ExecuteAsync(request.Raw());
-        NewWareSameproductskuidsQueryResponse result = Json.Deserialize<NewWareSameproductskuidsQueryResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+    public async JdResult<List<string>> WareSameproductskuidsQueryAsync(JdRequest request) {
+        if (request == null) { request = new JdRequest("jingdong.new.ware.sameproductskuids.query"); }
+        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.new.ware.sameproductskuids.query"; }
+        JdResponse raw = await this.client.ExecuteAsync(request);
+        return JdResult<List<string>>.Unwrap(raw, "result");
+    }
+
+    public async JdResult<List<string>> WareSameproductskuidsQueryAsync(string id) {
+        JdRequest req = new JdRequest("jingdong.new.ware.sameproductskuids.query");
+        req.Set("id", id);
+        return await this.WareSameproductskuidsQueryAsync(req);
     }
 
     // 执行 <c>jingdong.new.ware.vender.skus.query</c>。
-    public async NewWareVenderSkusQueryResponse WareVenderSkusQueryAsync(NewWareVenderSkusQueryRequest request) {
-        JdResponse raw = await this.client.ExecuteAsync(request.Raw());
-        NewWareVenderSkusQueryResponse result = Json.Deserialize<NewWareVenderSkusQueryResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+    public async JdResult<SearchResult> WareVenderSkusQueryAsync(JdRequest request) {
+        if (request == null) { request = new JdRequest("jingdong.new.ware.vender.skus.query"); }
+        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.new.ware.vender.skus.query"; }
+        JdResponse raw = await this.client.ExecuteAsync(request);
+        return JdResult<SearchResult>.Unwrap(raw, "search_result");
+    }
+
+    public async JdResult<SearchResult> WareVenderSkusQueryAsync(string index) {
+        JdRequest req = new JdRequest("jingdong.new.ware.vender.skus.query");
+        req.Set("index", index);
+        return await this.WareVenderSkusQueryAsync(req);
     }
 
 }

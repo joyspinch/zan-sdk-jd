@@ -3,6 +3,7 @@
 using System;
 using Zan.Json;
 using Zan.Sdk.Jd;
+using Zan.Sdk.Jd.Models;
 
 namespace Zan.Sdk.Jd.Api.Stock;
 
@@ -13,19 +14,34 @@ public class JdStockApi {
     public JdStockApi(JdClient client) { this.client = client; }
 
     // 执行 <c>jingdong.stock.read.findSkuStock</c>。
-    public async StockReadFindSkuStockResponse ReadFindSkuStockAsync(StockReadFindSkuStockRequest request) {
-        JdResponse raw = await this.client.ExecuteAsync(request.Raw());
-        StockReadFindSkuStockResponse result = Json.Deserialize<StockReadFindSkuStockResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+    public async JdResult<List<string>> ReadFindSkuStockAsync(JdRequest request) {
+        if (request == null) { request = new JdRequest("jingdong.stock.read.findSkuStock"); }
+        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.stock.read.findSkuStock"; }
+        JdResponse raw = await this.client.ExecuteAsync(request);
+        return JdResult<List<string>>.Unwrap(raw, "skuStocks");
+    }
+
+    public async JdResult<List<string>> ReadFindSkuStockAsync(long skuId, string field) {
+        JdRequest req = new JdRequest("jingdong.stock.read.findSkuStock");
+        req.SetLong("skuId", skuId);
+        req.Set("field", field);
+        return await this.ReadFindSkuStockAsync(req);
     }
 
     // 执行 <c>jingdong.stock.write.updateSkuStock</c>。
-    public async StockWriteUpdateSkuStockResponse WriteUpdateSkuStockAsync(StockWriteUpdateSkuStockRequest request) {
-        JdResponse raw = await this.client.ExecuteAsync(request.Raw());
-        StockWriteUpdateSkuStockResponse result = Json.Deserialize<StockWriteUpdateSkuStockResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+    public async JdResult<bool> WriteUpdateSkuStockAsync(JdRequest request) {
+        if (request == null) { request = new JdRequest("jingdong.stock.write.updateSkuStock"); }
+        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.stock.write.updateSkuStock"; }
+        JdResponse raw = await this.client.ExecuteAsync(request);
+        return JdResult<bool>.Unwrap(raw, "success");
+    }
+
+    public async JdResult<bool> WriteUpdateSkuStockAsync(long skuId, long stockNum, long storeId) {
+        JdRequest req = new JdRequest("jingdong.stock.write.updateSkuStock");
+        req.SetLong("skuId", skuId);
+        req.SetLong("stockNum", stockNum);
+        req.SetLong("storeId", storeId);
+        return await this.WriteUpdateSkuStockAsync(req);
     }
 
 }

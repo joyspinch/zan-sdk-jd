@@ -1,0 +1,22 @@
+using System;
+using Zan.Json;
+
+namespace Zan.Sdk.Jd;
+
+// 京东开放平台单字段结果统一泛型信封，消除 200+ 个单字段 *Response 包装类。
+public class JdResult<T> {
+    public T Data;
+    public string Raw;
+
+    public static JdResult<T> Unwrap(JdResponse raw, string fieldKey) {
+        JdResult<T> res = new JdResult<T>();
+        res.Raw = raw.Raw;
+        if (raw.Value != null && raw.Value.IsObject()) {
+            JsonValue inner = raw.Value.Get(fieldKey);
+            if (inner != null && !inner.IsNull()) {
+                res.Data = Json.Deserialize<T>(inner.ToJson());
+            }
+        }
+        return res;
+    }
+}

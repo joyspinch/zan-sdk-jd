@@ -11,6 +11,12 @@ public class JdRequest {
 
     JsonValue param;
 
+    public JdRequest() {
+        this.ApiName = "";
+        this.ApiVersion = "2.0";
+        this.param = JsonValue.NewObject();
+    }
+
     public JdRequest(string apiName) {
         this.ApiName = apiName;
         this.ApiVersion = "2.0";
@@ -45,6 +51,12 @@ public class JdRequest {
     public JdRequest SetValue(string key, JsonValue paramValue) {
         if (key == null || key.Length == 0 || paramValue == null) { return this; }
         this.param.Set(key, paramValue);
+        return this;
+    }
+
+    public JdRequest SetDouble(string key, double paramValue) {
+        if (key == null || key.Length == 0) { return this; }
+        this.param.Set(key, JsonValue.NewNum(Convert.ToString(paramValue)));
         return this;
     }
 

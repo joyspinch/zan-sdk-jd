@@ -3,6 +3,7 @@
 using System;
 using Zan.Json;
 using Zan.Sdk.Jd;
+using Zan.Sdk.Jd.Models;
 
 namespace Zan.Sdk.Jd.Api.Test774;
 
@@ -13,11 +14,17 @@ public class JdTest774Api {
     public JdTest774Api(JdClient client) { this.client = client; }
 
     // 执行 <c>jingdong.test774</c>。
-    public async Test774Response Async(Test774Request request) {
-        JdResponse raw = await this.client.ExecuteAsync(request.Raw());
-        Test774Response result = Json.Deserialize<Test774Response>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+    public async JdResult<TestResult> Async(JdRequest request) {
+        if (request == null) { request = new JdRequest("jingdong.test774"); }
+        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.test774"; }
+        JdResponse raw = await this.client.ExecuteAsync(request);
+        return JdResult<TestResult>.Unwrap(raw, "returnType");
+    }
+
+    public async JdResult<TestResult> Async(string param1) {
+        JdRequest req = new JdRequest("jingdong.test774");
+        req.Set("param1", param1);
+        return await this.Async(req);
     }
 
 }

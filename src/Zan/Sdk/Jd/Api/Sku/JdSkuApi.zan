@@ -3,6 +3,7 @@
 using System;
 using Zan.Json;
 using Zan.Sdk.Jd;
+using Zan.Sdk.Jd.Models;
 
 namespace Zan.Sdk.Jd.Api.Sku;
 
@@ -13,19 +14,26 @@ public class JdSkuApi {
     public JdSkuApi(JdClient client) { this.client = client; }
 
     // 执行 <c>jingdong.sku.read.findSkuById</c>。
-    public async SkuReadFindSkuByIdResponse ReadFindSkuByIdAsync(SkuReadFindSkuByIdRequest request) {
-        JdResponse raw = await this.client.ExecuteAsync(request.Raw());
-        SkuReadFindSkuByIdResponse result = Json.Deserialize<SkuReadFindSkuByIdResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+    public async JdResult<Sku> ReadFindSkuByIdAsync(JdRequest request) {
+        if (request == null) { request = new JdRequest("jingdong.sku.read.findSkuById"); }
+        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.sku.read.findSkuById"; }
+        JdResponse raw = await this.client.ExecuteAsync(request);
+        return JdResult<Sku>.Unwrap(raw, "sku");
+    }
+
+    public async JdResult<Sku> ReadFindSkuByIdAsync(long skuId, string field) {
+        JdRequest req = new JdRequest("jingdong.sku.read.findSkuById");
+        req.SetLong("skuId", skuId);
+        req.Set("field", field);
+        return await this.ReadFindSkuByIdAsync(req);
     }
 
     // 执行 <c>jingdong.sku.read.searchSkuList</c>。
-    public async SkuReadSearchSkuListResponse ReadSearchSkuListAsync(SkuReadSearchSkuListRequest request) {
-        JdResponse raw = await this.client.ExecuteAsync(request.Raw());
-        SkuReadSearchSkuListResponse result = Json.Deserialize<SkuReadSearchSkuListResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+    public async JdResult<Page> ReadSearchSkuListAsync(JdRequest request) {
+        if (request == null) { request = new JdRequest("jingdong.sku.read.searchSkuList"); }
+        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.sku.read.searchSkuList"; }
+        JdResponse raw = await this.client.ExecuteAsync(request);
+        return JdResult<Page>.Unwrap(raw, "page");
     }
 
 }

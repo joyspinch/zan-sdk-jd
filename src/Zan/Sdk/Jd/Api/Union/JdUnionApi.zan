@@ -3,6 +3,7 @@
 using System;
 using Zan.Json;
 using Zan.Sdk.Jd;
+using Zan.Sdk.Jd.Models;
 
 namespace Zan.Sdk.Jd.Api.Union;
 
@@ -13,11 +14,20 @@ public class JdUnionApi {
     public JdUnionApi(JdClient client) { this.client = client; }
 
     // 执行 <c>jingdong.union.pop.open.api.detail.orders.v1</c>。
-    public async UnionPopOpenApiDetailOrdersV1Response PopOpenApiDetailOrdersV1Async(UnionPopOpenApiDetailOrdersV1Request request) {
-        JdResponse raw = await this.client.ExecuteAsync(request.Raw());
-        UnionPopOpenApiDetailOrdersV1Response result = Json.Deserialize<UnionPopOpenApiDetailOrdersV1Response>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+    public async JdResult<OpenApiRes> PopOpenApiDetailOrdersV1Async(JdRequest request) {
+        if (request == null) { request = new JdRequest("jingdong.union.pop.open.api.detail.orders.v1"); }
+        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.union.pop.open.api.detail.orders.v1"; }
+        JdResponse raw = await this.client.ExecuteAsync(request);
+        return JdResult<OpenApiRes>.Unwrap(raw, "data");
+    }
+
+    public async JdResult<OpenApiRes> PopOpenApiDetailOrdersV1Async(string josRemoteIp, string accessPin, string authType, string queryJsonString) {
+        JdRequest req = new JdRequest("jingdong.union.pop.open.api.detail.orders.v1");
+        req.Set("josRemoteIp", josRemoteIp);
+        req.Set("accessPin", accessPin);
+        req.Set("authType", authType);
+        req.Set("queryJsonString", queryJsonString);
+        return await this.PopOpenApiDetailOrdersV1Async(req);
     }
 
 }

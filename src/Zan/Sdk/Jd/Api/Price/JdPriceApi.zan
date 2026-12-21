@@ -3,6 +3,7 @@
 using System;
 using Zan.Json;
 using Zan.Sdk.Jd;
+using Zan.Sdk.Jd.Models;
 
 namespace Zan.Sdk.Jd.Api.Price;
 
@@ -13,19 +14,33 @@ public class JdPriceApi {
     public JdPriceApi(JdClient client) { this.client = client; }
 
     // 执行 <c>jingdong.price.write.updateSkuJdPrice</c>。
-    public async PriceWriteUpdateSkuJdPriceResponse WriteUpdateSkuJdPriceAsync(PriceWriteUpdateSkuJdPriceRequest request) {
-        JdResponse raw = await this.client.ExecuteAsync(request.Raw());
-        PriceWriteUpdateSkuJdPriceResponse result = Json.Deserialize<PriceWriteUpdateSkuJdPriceResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+    public async JdResult<bool> WriteUpdateSkuJdPriceAsync(JdRequest request) {
+        if (request == null) { request = new JdRequest("jingdong.price.write.updateSkuJdPrice"); }
+        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.price.write.updateSkuJdPrice"; }
+        JdResponse raw = await this.client.ExecuteAsync(request);
+        return JdResult<bool>.Unwrap(raw, "success");
+    }
+
+    public async JdResult<bool> WriteUpdateSkuJdPriceAsync(string jdPrice, long skuId) {
+        JdRequest req = new JdRequest("jingdong.price.write.updateSkuJdPrice");
+        req.Set("jdPrice", jdPrice);
+        req.SetLong("skuId", skuId);
+        return await this.WriteUpdateSkuJdPriceAsync(req);
     }
 
     // 执行 <c>jingdong.price.write.updateWareMarketPrice</c>。
-    public async PriceWriteUpdateWareMarketPriceResponse WriteUpdateWareMarketPriceAsync(PriceWriteUpdateWareMarketPriceRequest request) {
-        JdResponse raw = await this.client.ExecuteAsync(request.Raw());
-        PriceWriteUpdateWareMarketPriceResponse result = Json.Deserialize<PriceWriteUpdateWareMarketPriceResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+    public async JdResult<bool> WriteUpdateWareMarketPriceAsync(JdRequest request) {
+        if (request == null) { request = new JdRequest("jingdong.price.write.updateWareMarketPrice"); }
+        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.price.write.updateWareMarketPrice"; }
+        JdResponse raw = await this.client.ExecuteAsync(request);
+        return JdResult<bool>.Unwrap(raw, "success");
+    }
+
+    public async JdResult<bool> WriteUpdateWareMarketPriceAsync(long wareId, string marketPrice) {
+        JdRequest req = new JdRequest("jingdong.price.write.updateWareMarketPrice");
+        req.SetLong("wareId", wareId);
+        req.Set("marketPrice", marketPrice);
+        return await this.WriteUpdateWareMarketPriceAsync(req);
     }
 
 }

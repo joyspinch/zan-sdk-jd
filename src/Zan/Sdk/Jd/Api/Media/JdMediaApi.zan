@@ -3,6 +3,7 @@
 using System;
 using Zan.Json;
 using Zan.Sdk.Jd;
+using Zan.Sdk.Jd.Models;
 
 namespace Zan.Sdk.Jd.Api.Media;
 
@@ -13,11 +14,20 @@ public class JdMediaApi {
     public JdMediaApi(JdClient client) { this.client = client; }
 
     // 执行 <c>jingdong.media.getMaterialBySkuIds</c>。
-    public async MediaGetMaterialBySkuIdsResponse GetMaterialBySkuIdsAsync(MediaGetMaterialBySkuIdsRequest request) {
-        JdResponse raw = await this.client.ExecuteAsync(request.Raw());
-        MediaGetMaterialBySkuIdsResponse result = Json.Deserialize<MediaGetMaterialBySkuIdsResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+    public async JdResult<List<string>> GetMaterialBySkuIdsAsync(JdRequest request) {
+        if (request == null) { request = new JdRequest("jingdong.media.getMaterialBySkuIds"); }
+        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.media.getMaterialBySkuIds"; }
+        JdResponse raw = await this.client.ExecuteAsync(request);
+        return JdResult<List<string>>.Unwrap(raw, "returnType");
+    }
+
+    public async JdResult<List<string>> GetMaterialBySkuIdsAsync(long venderId, int callEnd, string skuId, string videoType) {
+        JdRequest req = new JdRequest("jingdong.media.getMaterialBySkuIds");
+        req.SetLong("venderId", venderId);
+        req.SetInt("callEnd", callEnd);
+        req.Set("skuId", skuId);
+        req.Set("videoType", videoType);
+        return await this.GetMaterialBySkuIdsAsync(req);
     }
 
 }

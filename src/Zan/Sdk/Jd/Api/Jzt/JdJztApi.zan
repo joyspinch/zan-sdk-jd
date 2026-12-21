@@ -3,6 +3,7 @@
 using System;
 using Zan.Json;
 using Zan.Sdk.Jd;
+using Zan.Sdk.Jd.Models;
 
 namespace Zan.Sdk.Jd.Api.Jzt;
 
@@ -13,11 +14,15 @@ public class JdJztApi {
     public JdJztApi(JdClient client) { this.client = client; }
 
     // 执行 <c>jingdong.jzt.findAllSubPins</c>。
-    public async JztFindAllSubPinsResponse FindAllSubPinsAsync(JztFindAllSubPinsRequest request) {
-        JdResponse raw = await this.client.ExecuteAsync(request.Raw());
-        JztFindAllSubPinsResponse result = Json.Deserialize<JztFindAllSubPinsResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+    public async JdResult<DailiSoaResult> FindAllSubPinsAsync(JdRequest request) {
+        if (request == null) { request = new JdRequest("jingdong.jzt.findAllSubPins"); }
+        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.jzt.findAllSubPins"; }
+        JdResponse raw = await this.client.ExecuteAsync(request);
+        return JdResult<DailiSoaResult>.Unwrap(raw, "returnType");
+    }
+
+    public async JdResult<DailiSoaResult> FindAllSubPinsAsync() {
+        return await this.FindAllSubPinsAsync(new JdRequest("jingdong.jzt.findAllSubPins"));
     }
 
 }

@@ -3,6 +3,7 @@
 using System;
 using Zan.Json;
 using Zan.Sdk.Jd;
+using Zan.Sdk.Jd.Models;
 
 namespace Zan.Sdk.Jd.Api.Adwords;
 
@@ -13,19 +14,34 @@ public class JdAdwordsApi {
     public JdAdwordsApi(JdClient client) { this.client = client; }
 
     // 执行 <c>jingdong.adwords.read.findAdWordsByWareId</c>。
-    public async AdwordsReadFindAdWordsByWareIdResponse ReadFindAdWordsByWareIdAsync(AdwordsReadFindAdWordsByWareIdRequest request) {
-        JdResponse raw = await this.client.ExecuteAsync(request.Raw());
-        AdwordsReadFindAdWordsByWareIdResponse result = Json.Deserialize<AdwordsReadFindAdWordsByWareIdResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+    public async JdResult<AdWords> ReadFindAdWordsByWareIdAsync(JdRequest request) {
+        if (request == null) { request = new JdRequest("jingdong.adwords.read.findAdWordsByWareId"); }
+        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.adwords.read.findAdWordsByWareId"; }
+        JdResponse raw = await this.client.ExecuteAsync(request);
+        return JdResult<AdWords>.Unwrap(raw, "adWords");
+    }
+
+    public async JdResult<AdWords> ReadFindAdWordsByWareIdAsync(long wareId) {
+        JdRequest req = new JdRequest("jingdong.adwords.read.findAdWordsByWareId");
+        req.SetLong("wareId", wareId);
+        return await this.ReadFindAdWordsByWareIdAsync(req);
     }
 
     // 执行 <c>jingdong.adwords.write.updateWareAdWords</c>。
-    public async AdwordsWriteUpdateWareAdWordsResponse WriteUpdateWareAdWordsAsync(AdwordsWriteUpdateWareAdWordsRequest request) {
-        JdResponse raw = await this.client.ExecuteAsync(request.Raw());
-        AdwordsWriteUpdateWareAdWordsResponse result = Json.Deserialize<AdwordsWriteUpdateWareAdWordsResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+    public async JdResult<bool> WriteUpdateWareAdWordsAsync(JdRequest request) {
+        if (request == null) { request = new JdRequest("jingdong.adwords.write.updateWareAdWords"); }
+        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.adwords.write.updateWareAdWords"; }
+        JdResponse raw = await this.client.ExecuteAsync(request);
+        return JdResult<bool>.Unwrap(raw, "success");
+    }
+
+    public async JdResult<bool> WriteUpdateWareAdWordsAsync(long wareId, string url, string urlWords, string words) {
+        JdRequest req = new JdRequest("jingdong.adwords.write.updateWareAdWords");
+        req.SetLong("wareId", wareId);
+        req.Set("url", url);
+        req.Set("urlWords", urlWords);
+        req.Set("words", words);
+        return await this.WriteUpdateWareAdWordsAsync(req);
     }
 
 }

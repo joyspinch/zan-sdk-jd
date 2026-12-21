@@ -3,6 +3,7 @@
 using System;
 using Zan.Json;
 using Zan.Sdk.Jd;
+using Zan.Sdk.Jd.Models;
 
 namespace Zan.Sdk.Jd.Api.Jm;
 
@@ -13,11 +14,11 @@ public class JdJmApi {
     public JdJmApi(JdClient client) { this.client = client; }
 
     // 执行 <c>jingdong.jm.order.getPayUrl</c>。
-    public async JmOrderGetPayUrlResponse OrderGetPayUrlAsync(JmOrderGetPayUrlRequest request) {
-        JdResponse raw = await this.client.ExecuteAsync(request.Raw());
-        JmOrderGetPayUrlResponse result = Json.Deserialize<JmOrderGetPayUrlResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+    public async JdResult<JmServiceResult> OrderGetPayUrlAsync(JdRequest request) {
+        if (request == null) { request = new JdRequest("jingdong.jm.order.getPayUrl"); }
+        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.jm.order.getPayUrl"; }
+        JdResponse raw = await this.client.ExecuteAsync(request);
+        return JdResult<JmServiceResult>.Unwrap(raw, "returnType");
     }
 
 }

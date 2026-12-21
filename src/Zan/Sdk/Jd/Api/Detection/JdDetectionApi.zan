@@ -3,6 +3,7 @@
 using System;
 using Zan.Json;
 using Zan.Sdk.Jd;
+using Zan.Sdk.Jd.Models;
 
 namespace Zan.Sdk.Jd.Api.Detection;
 
@@ -13,11 +14,11 @@ public class JdDetectionApi {
     public JdDetectionApi(JdClient client) { this.client = client; }
 
     // 执行 <c>jingdong.detection.imagesRedLineDetectBatch</c>。
-    public async DetectionImagesRedLineDetectBatchResponse ImagesRedLineDetectBatchAsync(DetectionImagesRedLineDetectBatchRequest request) {
-        JdResponse raw = await this.client.ExecuteAsync(request.Raw());
-        DetectionImagesRedLineDetectBatchResponse result = Json.Deserialize<DetectionImagesRedLineDetectBatchResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+    public async JdResult<ImageBatchDetectResult> ImagesRedLineDetectBatchAsync(JdRequest request) {
+        if (request == null) { request = new JdRequest("jingdong.detection.imagesRedLineDetectBatch"); }
+        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.detection.imagesRedLineDetectBatch"; }
+        JdResponse raw = await this.client.ExecuteAsync(request);
+        return JdResult<ImageBatchDetectResult>.Unwrap(raw, "returnType");
     }
 
 }

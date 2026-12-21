@@ -3,6 +3,7 @@
 using System;
 using Zan.Json;
 using Zan.Sdk.Jd;
+using Zan.Sdk.Jd.Models;
 
 namespace Zan.Sdk.Jd.Api.UserRelatedRpcI18nService;
 
@@ -13,11 +14,17 @@ public class JdUserRelatedRpcI18nServiceApi {
     public JdUserRelatedRpcI18nServiceApi(JdClient client) { this.client = client; }
 
     // 执行 <c>jingdong.UserRelatedRpcI18nService.getOpenId</c>。
-    public async UserRelatedRpcI18nServiceGetOpenIdResponse GetOpenIdAsync(UserRelatedRpcI18nServiceGetOpenIdRequest request) {
-        JdResponse raw = await this.client.ExecuteAsync(request.Raw());
-        UserRelatedRpcI18nServiceGetOpenIdResponse result = Json.Deserialize<UserRelatedRpcI18nServiceGetOpenIdResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+    public async JdResult<Result> GetOpenIdAsync(JdRequest request) {
+        if (request == null) { request = new JdRequest("jingdong.UserRelatedRpcI18nService.getOpenId"); }
+        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.UserRelatedRpcI18nService.getOpenId"; }
+        JdResponse raw = await this.client.ExecuteAsync(request);
+        return JdResult<Result>.Unwrap(raw, "result");
+    }
+
+    public async JdResult<Result> GetOpenIdAsync(string pin) {
+        JdRequest req = new JdRequest("jingdong.UserRelatedRpcI18nService.getOpenId");
+        req.Set("pin", pin);
+        return await this.GetOpenIdAsync(req);
     }
 
 }

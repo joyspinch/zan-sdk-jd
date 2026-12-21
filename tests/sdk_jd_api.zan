@@ -3,6 +3,7 @@ using Zan.Net.Sockets;
 using Zan.Net.Http;
 using System.Text;
 using Zan.Sdk.Jd;
+using Zan.Sdk.Jd.Models;
 using Zan.Sdk.Jd.Api.Ware;
 using Zan.Sdk.Jd.Api.Area;
 
@@ -57,23 +58,22 @@ class Program {
         JdClient client = new JdClient("gen-key", SECRET);
         client.Server("127.0.0.1", PORT, "/routerjson", false);
 
-        WareReadSearchWare4ValidRequest ware = new WareReadSearchWare4ValidRequest();
-        ware.SearchKey("pen").PageNo(2).PageSize(50).CategoryId(4294967296);
+        JdRequest ware = new JdRequest();
+        ware.Set("searchKey", "pen").SetInt("pageNo", 2).SetInt("pageSize", 50).SetLong("categoryId", 4294967296);
 
         JdWareApi wareApi = new JdWareApi(client);
-        WareReadSearchWare4ValidResponse w =
+        JdResult<Page> w =
             await wareApi.ReadSearchWare4ValidAsync(ware);
         Console.WriteLine("method=" + lastMethod);
         Console.WriteLine("params=" + lastParamJson);
 
-        Console.WriteLine("pageNo=" + Convert.ToString(w.page.pageNo));
-        Console.WriteLine("pageSize=" + Convert.ToString(w.page.pageSize));
-        Console.WriteLine("totalItem=" + Convert.ToString(w.page.totalItem));
-        Console.WriteLine("data=" + Convert.ToString(w.page.data.Count) + ":" + w.page.data[0]);
+        Console.WriteLine("pageNo=" + Convert.ToString(w.Data.pageNo));
+        Console.WriteLine("pageSize=" + Convert.ToString(w.Data.pageSize));
+        Console.WriteLine("totalItem=" + Convert.ToString(w.Data.totalItem));
+        Console.WriteLine("data=" + Convert.ToString(w.Data.data.Count) + ":" + w.Data.data[0]);
 
-        AreaProvinceGetRequest area = new AreaProvinceGetRequest();
         JdAreaApi areaApi = new JdAreaApi(client);
-        AreaProvinceGetResponse a = await areaApi.ProvinceGetAsync(area);
+        AreaProvinceGetResponse a = await areaApi.ProvinceGetAsync();
         Console.WriteLine("areaMethod=" + lastMethod);
         Console.WriteLine("areaParams=" + lastParamJson);
 

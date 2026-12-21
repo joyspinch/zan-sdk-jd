@@ -3,6 +3,7 @@
 using System;
 using Zan.Json;
 using Zan.Sdk.Jd;
+using Zan.Sdk.Jd.Models;
 
 namespace Zan.Sdk.Jd.Api.Area;
 
@@ -13,11 +14,17 @@ public class JdAreaApi {
     public JdAreaApi(JdClient client) { this.client = client; }
 
     // 执行 <c>jingdong.area.province.get</c>。
-    public async AreaProvinceGetResponse ProvinceGetAsync(AreaProvinceGetRequest request) {
-        JdResponse raw = await this.client.ExecuteAsync(request.Raw());
+    public async AreaProvinceGetResponse ProvinceGetAsync(JdRequest request) {
+        if (request == null) { request = new JdRequest("jingdong.area.province.get"); }
+        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.area.province.get"; }
+        JdResponse raw = await this.client.ExecuteAsync(request);
         AreaProvinceGetResponse result = Json.Deserialize<AreaProvinceGetResponse>(raw.Data);
         result.Raw = raw.Raw;
         return result;
+    }
+
+    public async AreaProvinceGetResponse ProvinceGetAsync() {
+        return await this.ProvinceGetAsync(new JdRequest("jingdong.area.province.get"));
     }
 
 }

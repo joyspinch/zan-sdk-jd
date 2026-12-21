@@ -3,6 +3,7 @@
 using System;
 using Zan.Json;
 using Zan.Sdk.Jd;
+using Zan.Sdk.Jd.Models;
 
 namespace Zan.Sdk.Jd.Api.Category;
 
@@ -13,107 +14,201 @@ public class JdCategoryApi {
     public JdCategoryApi(JdClient client) { this.client = client; }
 
     // 执行 <c>jingdong.category.read.findAttrByIdJos</c>。
-    public async CategoryReadFindAttrByIdJosResponse ReadFindAttrByIdJosAsync(CategoryReadFindAttrByIdJosRequest request) {
-        JdResponse raw = await this.client.ExecuteAsync(request.Raw());
-        CategoryReadFindAttrByIdJosResponse result = Json.Deserialize<CategoryReadFindAttrByIdJosResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+    public async JdResult<CategoryAttrJos> ReadFindAttrByIdJosAsync(JdRequest request) {
+        if (request == null) { request = new JdRequest("jingdong.category.read.findAttrByIdJos"); }
+        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.category.read.findAttrByIdJos"; }
+        JdResponse raw = await this.client.ExecuteAsync(request);
+        return JdResult<CategoryAttrJos>.Unwrap(raw, "categoryAttr");
+    }
+
+    public async JdResult<CategoryAttrJos> ReadFindAttrByIdJosAsync(long attrId, string field) {
+        JdRequest req = new JdRequest("jingdong.category.read.findAttrByIdJos");
+        req.SetLong("attrId", attrId);
+        req.Set("field", field);
+        return await this.ReadFindAttrByIdJosAsync(req);
     }
 
     // 执行 <c>jingdong.category.read.findAttrById</c>。
-    public async CategoryReadFindAttrByIdResponse ReadFindAttrByIdAsync(CategoryReadFindAttrByIdRequest request) {
-        JdResponse raw = await this.client.ExecuteAsync(request.Raw());
-        CategoryReadFindAttrByIdResponse result = Json.Deserialize<CategoryReadFindAttrByIdResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+    public async JdResult<CategoryAttr> ReadFindAttrByIdAsync(JdRequest request) {
+        if (request == null) { request = new JdRequest("jingdong.category.read.findAttrById"); }
+        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.category.read.findAttrById"; }
+        JdResponse raw = await this.client.ExecuteAsync(request);
+        return JdResult<CategoryAttr>.Unwrap(raw, "categoryAttr");
+    }
+
+    public async JdResult<CategoryAttr> ReadFindAttrByIdAsync(long attrId, string field) {
+        JdRequest req = new JdRequest("jingdong.category.read.findAttrById");
+        req.SetLong("attrId", attrId);
+        req.Set("field", field);
+        return await this.ReadFindAttrByIdAsync(req);
     }
 
     // 执行 <c>jingdong.category.read.findAttrByIdUnlimitCate</c>。
-    public async CategoryReadFindAttrByIdUnlimitCateResponse ReadFindAttrByIdUnlimitCateAsync(CategoryReadFindAttrByIdUnlimitCateRequest request) {
-        JdResponse raw = await this.client.ExecuteAsync(request.Raw());
-        CategoryReadFindAttrByIdUnlimitCateResponse result = Json.Deserialize<CategoryReadFindAttrByIdUnlimitCateResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+    public async JdResult<CategoryAttrUnlimit> ReadFindAttrByIdUnlimitCateAsync(JdRequest request) {
+        if (request == null) { request = new JdRequest("jingdong.category.read.findAttrByIdUnlimitCate"); }
+        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.category.read.findAttrByIdUnlimitCate"; }
+        JdResponse raw = await this.client.ExecuteAsync(request);
+        return JdResult<CategoryAttrUnlimit>.Unwrap(raw, "findattrbyidunlimitcate_result");
+    }
+
+    public async JdResult<CategoryAttrUnlimit> ReadFindAttrByIdUnlimitCateAsync(long attrId, string field) {
+        JdRequest req = new JdRequest("jingdong.category.read.findAttrByIdUnlimitCate");
+        req.SetLong("attrId", attrId);
+        req.Set("field", field);
+        return await this.ReadFindAttrByIdUnlimitCateAsync(req);
     }
 
     // 执行 <c>jingdong.category.read.findAttrsByCategoryIdJos</c>。
-    public async CategoryReadFindAttrsByCategoryIdJosResponse ReadFindAttrsByCategoryIdJosAsync(CategoryReadFindAttrsByCategoryIdJosRequest request) {
-        JdResponse raw = await this.client.ExecuteAsync(request.Raw());
-        CategoryReadFindAttrsByCategoryIdJosResponse result = Json.Deserialize<CategoryReadFindAttrsByCategoryIdJosResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+    public async JdResult<List<string>> ReadFindAttrsByCategoryIdJosAsync(JdRequest request) {
+        if (request == null) { request = new JdRequest("jingdong.category.read.findAttrsByCategoryIdJos"); }
+        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.category.read.findAttrsByCategoryIdJos"; }
+        JdResponse raw = await this.client.ExecuteAsync(request);
+        return JdResult<List<string>>.Unwrap(raw, "categoryAttrs");
+    }
+
+    public async JdResult<List<string>> ReadFindAttrsByCategoryIdJosAsync(long cid, int attributeType, string field) {
+        JdRequest req = new JdRequest("jingdong.category.read.findAttrsByCategoryIdJos");
+        req.SetLong("cid", cid);
+        req.SetInt("attributeType", attributeType);
+        req.Set("field", field);
+        return await this.ReadFindAttrsByCategoryIdJosAsync(req);
     }
 
     // 执行 <c>jingdong.category.read.findAttrsByCategoryId</c>。
-    public async CategoryReadFindAttrsByCategoryIdResponse ReadFindAttrsByCategoryIdAsync(CategoryReadFindAttrsByCategoryIdRequest request) {
-        JdResponse raw = await this.client.ExecuteAsync(request.Raw());
-        CategoryReadFindAttrsByCategoryIdResponse result = Json.Deserialize<CategoryReadFindAttrsByCategoryIdResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+    public async JdResult<List<string>> ReadFindAttrsByCategoryIdAsync(JdRequest request) {
+        if (request == null) { request = new JdRequest("jingdong.category.read.findAttrsByCategoryId"); }
+        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.category.read.findAttrsByCategoryId"; }
+        JdResponse raw = await this.client.ExecuteAsync(request);
+        return JdResult<List<string>>.Unwrap(raw, "categoryAttrs");
+    }
+
+    public async JdResult<List<string>> ReadFindAttrsByCategoryIdAsync(long cid, int attributeType, string field) {
+        JdRequest req = new JdRequest("jingdong.category.read.findAttrsByCategoryId");
+        req.SetLong("cid", cid);
+        req.SetInt("attributeType", attributeType);
+        req.Set("field", field);
+        return await this.ReadFindAttrsByCategoryIdAsync(req);
     }
 
     // 执行 <c>jingdong.category.read.findAttrsByCategoryIdUnlimitCate</c>。
-    public async CategoryReadFindAttrsByCategoryIdUnlimitCateResponse ReadFindAttrsByCategoryIdUnlimitCateAsync(CategoryReadFindAttrsByCategoryIdUnlimitCateRequest request) {
-        JdResponse raw = await this.client.ExecuteAsync(request.Raw());
-        CategoryReadFindAttrsByCategoryIdUnlimitCateResponse result = Json.Deserialize<CategoryReadFindAttrsByCategoryIdUnlimitCateResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+    public async JdResult<List<string>> ReadFindAttrsByCategoryIdUnlimitCateAsync(JdRequest request) {
+        if (request == null) { request = new JdRequest("jingdong.category.read.findAttrsByCategoryIdUnlimitCate"); }
+        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.category.read.findAttrsByCategoryIdUnlimitCate"; }
+        JdResponse raw = await this.client.ExecuteAsync(request);
+        return JdResult<List<string>>.Unwrap(raw, "findattrsbycategoryidunlimitcate_result");
+    }
+
+    public async JdResult<List<string>> ReadFindAttrsByCategoryIdUnlimitCateAsync(long cid, int attributeType, string field) {
+        JdRequest req = new JdRequest("jingdong.category.read.findAttrsByCategoryIdUnlimitCate");
+        req.SetLong("cid", cid);
+        req.SetInt("attributeType", attributeType);
+        req.Set("field", field);
+        return await this.ReadFindAttrsByCategoryIdUnlimitCateAsync(req);
     }
 
     // 执行 <c>jingdong.category.read.findById</c>。
-    public async CategoryReadFindByIdResponse ReadFindByIdAsync(CategoryReadFindByIdRequest request) {
-        JdResponse raw = await this.client.ExecuteAsync(request.Raw());
-        CategoryReadFindByIdResponse result = Json.Deserialize<CategoryReadFindByIdResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+    public async JdResult<Category> ReadFindByIdAsync(JdRequest request) {
+        if (request == null) { request = new JdRequest("jingdong.category.read.findById"); }
+        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.category.read.findById"; }
+        JdResponse raw = await this.client.ExecuteAsync(request);
+        return JdResult<Category>.Unwrap(raw, "category");
+    }
+
+    public async JdResult<Category> ReadFindByIdAsync(long cid, string field) {
+        JdRequest req = new JdRequest("jingdong.category.read.findById");
+        req.SetLong("cid", cid);
+        req.Set("field", field);
+        return await this.ReadFindByIdAsync(req);
     }
 
     // 执行 <c>jingdong.category.read.findByPId</c>。
-    public async CategoryReadFindByPIdResponse ReadFindByPIdAsync(CategoryReadFindByPIdRequest request) {
-        JdResponse raw = await this.client.ExecuteAsync(request.Raw());
-        CategoryReadFindByPIdResponse result = Json.Deserialize<CategoryReadFindByPIdResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+    public async JdResult<List<string>> ReadFindByPIdAsync(JdRequest request) {
+        if (request == null) { request = new JdRequest("jingdong.category.read.findByPId"); }
+        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.category.read.findByPId"; }
+        JdResponse raw = await this.client.ExecuteAsync(request);
+        return JdResult<List<string>>.Unwrap(raw, "categories");
+    }
+
+    public async JdResult<List<string>> ReadFindByPIdAsync(long parentCid, string field) {
+        JdRequest req = new JdRequest("jingdong.category.read.findByPId");
+        req.SetLong("parentCid", parentCid);
+        req.Set("field", field);
+        return await this.ReadFindByPIdAsync(req);
     }
 
     // 执行 <c>jingdong.category.read.findValuesByAttrIdJos</c>。
-    public async CategoryReadFindValuesByAttrIdJosResponse ReadFindValuesByAttrIdJosAsync(CategoryReadFindValuesByAttrIdJosRequest request) {
-        JdResponse raw = await this.client.ExecuteAsync(request.Raw());
-        CategoryReadFindValuesByAttrIdJosResponse result = Json.Deserialize<CategoryReadFindValuesByAttrIdJosResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+    public async JdResult<List<string>> ReadFindValuesByAttrIdJosAsync(JdRequest request) {
+        if (request == null) { request = new JdRequest("jingdong.category.read.findValuesByAttrIdJos"); }
+        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.category.read.findValuesByAttrIdJos"; }
+        JdResponse raw = await this.client.ExecuteAsync(request);
+        return JdResult<List<string>>.Unwrap(raw, "categoryAttrValues");
+    }
+
+    public async JdResult<List<string>> ReadFindValuesByAttrIdJosAsync(long categoryAttrId, string field) {
+        JdRequest req = new JdRequest("jingdong.category.read.findValuesByAttrIdJos");
+        req.SetLong("categoryAttrId", categoryAttrId);
+        req.Set("field", field);
+        return await this.ReadFindValuesByAttrIdJosAsync(req);
     }
 
     // 执行 <c>jingdong.category.read.findValuesByAttrId</c>。
-    public async CategoryReadFindValuesByAttrIdResponse ReadFindValuesByAttrIdAsync(CategoryReadFindValuesByAttrIdRequest request) {
-        JdResponse raw = await this.client.ExecuteAsync(request.Raw());
-        CategoryReadFindValuesByAttrIdResponse result = Json.Deserialize<CategoryReadFindValuesByAttrIdResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+    public async JdResult<List<string>> ReadFindValuesByAttrIdAsync(JdRequest request) {
+        if (request == null) { request = new JdRequest("jingdong.category.read.findValuesByAttrId"); }
+        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.category.read.findValuesByAttrId"; }
+        JdResponse raw = await this.client.ExecuteAsync(request);
+        return JdResult<List<string>>.Unwrap(raw, "categoryAttrValues");
+    }
+
+    public async JdResult<List<string>> ReadFindValuesByAttrIdAsync(long categoryAttrId, string field) {
+        JdRequest req = new JdRequest("jingdong.category.read.findValuesByAttrId");
+        req.SetLong("categoryAttrId", categoryAttrId);
+        req.Set("field", field);
+        return await this.ReadFindValuesByAttrIdAsync(req);
     }
 
     // 执行 <c>jingdong.category.read.findValuesByAttrIdUnlimit</c>。
-    public async CategoryReadFindValuesByAttrIdUnlimitResponse ReadFindValuesByAttrIdUnlimitAsync(CategoryReadFindValuesByAttrIdUnlimitRequest request) {
-        JdResponse raw = await this.client.ExecuteAsync(request.Raw());
-        CategoryReadFindValuesByAttrIdUnlimitResponse result = Json.Deserialize<CategoryReadFindValuesByAttrIdUnlimitResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+    public async JdResult<List<string>> ReadFindValuesByAttrIdUnlimitAsync(JdRequest request) {
+        if (request == null) { request = new JdRequest("jingdong.category.read.findValuesByAttrIdUnlimit"); }
+        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.category.read.findValuesByAttrIdUnlimit"; }
+        JdResponse raw = await this.client.ExecuteAsync(request);
+        return JdResult<List<string>>.Unwrap(raw, "findvaluesbyattridunlimit_result");
+    }
+
+    public async JdResult<List<string>> ReadFindValuesByAttrIdUnlimitAsync(long categoryAttrId, string field) {
+        JdRequest req = new JdRequest("jingdong.category.read.findValuesByAttrIdUnlimit");
+        req.SetLong("categoryAttrId", categoryAttrId);
+        req.Set("field", field);
+        return await this.ReadFindValuesByAttrIdUnlimitAsync(req);
     }
 
     // 执行 <c>jingdong.category.read.findValuesById</c>。
-    public async CategoryReadFindValuesByIdResponse ReadFindValuesByIdAsync(CategoryReadFindValuesByIdRequest request) {
-        JdResponse raw = await this.client.ExecuteAsync(request.Raw());
-        CategoryReadFindValuesByIdResponse result = Json.Deserialize<CategoryReadFindValuesByIdResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+    public async JdResult<CategoryAttrValue> ReadFindValuesByIdAsync(JdRequest request) {
+        if (request == null) { request = new JdRequest("jingdong.category.read.findValuesById"); }
+        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.category.read.findValuesById"; }
+        JdResponse raw = await this.client.ExecuteAsync(request);
+        return JdResult<CategoryAttrValue>.Unwrap(raw, "categoryAttrValue");
+    }
+
+    public async JdResult<CategoryAttrValue> ReadFindValuesByIdAsync(long id, string field) {
+        JdRequest req = new JdRequest("jingdong.category.read.findValuesById");
+        req.SetLong("id", id);
+        req.Set("field", field);
+        return await this.ReadFindValuesByIdAsync(req);
     }
 
     // 执行 <c>jingdong.category.read.findValuesByIdUnlimit</c>。
-    public async CategoryReadFindValuesByIdUnlimitResponse ReadFindValuesByIdUnlimitAsync(CategoryReadFindValuesByIdUnlimitRequest request) {
-        JdResponse raw = await this.client.ExecuteAsync(request.Raw());
-        CategoryReadFindValuesByIdUnlimitResponse result = Json.Deserialize<CategoryReadFindValuesByIdUnlimitResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+    public async JdResult<CategoryAttrValueUnlimit> ReadFindValuesByIdUnlimitAsync(JdRequest request) {
+        if (request == null) { request = new JdRequest("jingdong.category.read.findValuesByIdUnlimit"); }
+        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.category.read.findValuesByIdUnlimit"; }
+        JdResponse raw = await this.client.ExecuteAsync(request);
+        return JdResult<CategoryAttrValueUnlimit>.Unwrap(raw, "findvaluesbyidunlimit_result");
+    }
+
+    public async JdResult<CategoryAttrValueUnlimit> ReadFindValuesByIdUnlimitAsync(long id, string field) {
+        JdRequest req = new JdRequest("jingdong.category.read.findValuesByIdUnlimit");
+        req.SetLong("id", id);
+        req.Set("field", field);
+        return await this.ReadFindValuesByIdUnlimitAsync(req);
     }
 
 }

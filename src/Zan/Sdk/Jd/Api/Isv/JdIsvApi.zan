@@ -3,6 +3,7 @@
 using System;
 using Zan.Json;
 using Zan.Sdk.Jd;
+using Zan.Sdk.Jd.Models;
 
 namespace Zan.Sdk.Jd.Api.Isv;
 
@@ -13,51 +14,60 @@ public class JdIsvApi {
     public JdIsvApi(JdClient client) { this.client = client; }
 
     // 执行 <c>jingdong.isv.addisvlog</c>。
-    public async IsvAddisvlogResponse AddisvlogAsync(IsvAddisvlogRequest request) {
-        JdResponse raw = await this.client.ExecuteAsync(request.Raw());
-        IsvAddisvlogResponse result = Json.Deserialize<IsvAddisvlogResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+    public async JdResult<string> AddisvlogAsync(JdRequest request) {
+        if (request == null) { request = new JdRequest("jingdong.isv.addisvlog"); }
+        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.isv.addisvlog"; }
+        JdResponse raw = await this.client.ExecuteAsync(request);
+        return JdResult<string>.Unwrap(raw, "success");
     }
 
     // 执行 <c>jingdong.isv.uploadBatchLog</c>。
-    public async IsvUploadBatchLogResponse UploadBatchLogAsync(IsvUploadBatchLogRequest request) {
-        JdResponse raw = await this.client.ExecuteAsync(request.Raw());
-        IsvUploadBatchLogResponse result = Json.Deserialize<IsvUploadBatchLogResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+    public async JdResult<int> UploadBatchLogAsync(JdRequest request) {
+        if (request == null) { request = new JdRequest("jingdong.isv.uploadBatchLog"); }
+        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.isv.uploadBatchLog"; }
+        JdResponse raw = await this.client.ExecuteAsync(request);
+        return JdResult<int>.Unwrap(raw, "c");
+    }
+
+    public async JdResult<int> UploadBatchLogAsync(string josAppKey, string data, string timeStamp, string type) {
+        JdRequest req = new JdRequest("jingdong.isv.uploadBatchLog");
+        req.Set("josAppKey", josAppKey);
+        req.Set("data", data);
+        req.Set("time_stamp", timeStamp);
+        req.Set("type", type);
+        return await this.UploadBatchLogAsync(req);
     }
 
     // 执行 <c>jingdong.isv.uploadDBOperationLog</c>。
-    public async IsvUploadDBOperationLogResponse UploadDBOperationLogAsync(IsvUploadDBOperationLogRequest request) {
-        JdResponse raw = await this.client.ExecuteAsync(request.Raw());
-        IsvUploadDBOperationLogResponse result = Json.Deserialize<IsvUploadDBOperationLogResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+    public async JdResult<int> UploadDBOperationLogAsync(JdRequest request) {
+        if (request == null) { request = new JdRequest("jingdong.isv.uploadDBOperationLog"); }
+        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.isv.uploadDBOperationLog"; }
+        JdResponse raw = await this.client.ExecuteAsync(request);
+        return JdResult<int>.Unwrap(raw, "c");
     }
 
     // 执行 <c>jingdong.isv.uploadLoginLog</c>。
-    public async IsvUploadLoginLogResponse UploadLoginLogAsync(IsvUploadLoginLogRequest request) {
-        JdResponse raw = await this.client.ExecuteAsync(request.Raw());
-        IsvUploadLoginLogResponse result = Json.Deserialize<IsvUploadLoginLogResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+    public async JdResult<int> UploadLoginLogAsync(JdRequest request) {
+        if (request == null) { request = new JdRequest("jingdong.isv.uploadLoginLog"); }
+        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.isv.uploadLoginLog"; }
+        JdResponse raw = await this.client.ExecuteAsync(request);
+        return JdResult<int>.Unwrap(raw, "c");
     }
 
     // 执行 <c>jingdong.isv.uploadOrderInfoLog</c>。
-    public async IsvUploadOrderInfoLogResponse UploadOrderInfoLogAsync(IsvUploadOrderInfoLogRequest request) {
-        JdResponse raw = await this.client.ExecuteAsync(request.Raw());
-        IsvUploadOrderInfoLogResponse result = Json.Deserialize<IsvUploadOrderInfoLogResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+    public async JdResult<int> UploadOrderInfoLogAsync(JdRequest request) {
+        if (request == null) { request = new JdRequest("jingdong.isv.uploadOrderInfoLog"); }
+        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.isv.uploadOrderInfoLog"; }
+        JdResponse raw = await this.client.ExecuteAsync(request);
+        return JdResult<int>.Unwrap(raw, "c");
     }
 
     // 执行 <c>jingdong.isv.uploadThirdAppTransmitOrderInfoLog</c>。
-    public async IsvUploadThirdAppTransmitOrderInfoLogResponse UploadThirdAppTransmitOrderInfoLogAsync(IsvUploadThirdAppTransmitOrderInfoLogRequest request) {
-        JdResponse raw = await this.client.ExecuteAsync(request.Raw());
-        IsvUploadThirdAppTransmitOrderInfoLogResponse result = Json.Deserialize<IsvUploadThirdAppTransmitOrderInfoLogResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+    public async JdResult<int> UploadThirdAppTransmitOrderInfoLogAsync(JdRequest request) {
+        if (request == null) { request = new JdRequest("jingdong.isv.uploadThirdAppTransmitOrderInfoLog"); }
+        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.isv.uploadThirdAppTransmitOrderInfoLog"; }
+        JdResponse raw = await this.client.ExecuteAsync(request);
+        return JdResult<int>.Unwrap(raw, "c");
     }
 
 }

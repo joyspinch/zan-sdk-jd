@@ -3,6 +3,7 @@
 using System;
 using Zan.Json;
 using Zan.Sdk.Jd;
+using Zan.Sdk.Jd.Models;
 
 namespace Zan.Sdk.Jd.Api.Arealimit;
 
@@ -13,11 +14,18 @@ public class JdArealimitApi {
     public JdArealimitApi(JdClient client) { this.client = client; }
 
     // 执行 <c>jingdong.arealimit.read.findAreaLimitsByWareId</c>。
-    public async ArealimitReadFindAreaLimitsByWareIdResponse ReadFindAreaLimitsByWareIdAsync(ArealimitReadFindAreaLimitsByWareIdRequest request) {
-        JdResponse raw = await this.client.ExecuteAsync(request.Raw());
-        ArealimitReadFindAreaLimitsByWareIdResponse result = Json.Deserialize<ArealimitReadFindAreaLimitsByWareIdResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+    public async JdResult<List<string>> ReadFindAreaLimitsByWareIdAsync(JdRequest request) {
+        if (request == null) { request = new JdRequest("jingdong.arealimit.read.findAreaLimitsByWareId"); }
+        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.arealimit.read.findAreaLimitsByWareId"; }
+        JdResponse raw = await this.client.ExecuteAsync(request);
+        return JdResult<List<string>>.Unwrap(raw, "wareAreaLimitList");
+    }
+
+    public async JdResult<List<string>> ReadFindAreaLimitsByWareIdAsync(long wareId, string field) {
+        JdRequest req = new JdRequest("jingdong.arealimit.read.findAreaLimitsByWareId");
+        req.SetLong("wareId", wareId);
+        req.Set("field", field);
+        return await this.ReadFindAreaLimitsByWareIdAsync(req);
     }
 
 }
