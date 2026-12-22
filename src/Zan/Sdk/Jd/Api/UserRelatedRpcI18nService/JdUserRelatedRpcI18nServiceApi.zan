@@ -15,10 +15,7 @@ public class JdUserRelatedRpcI18nServiceApi {
 
     // 执行 <c>jingdong.UserRelatedRpcI18nService.getOpenId</c>。
     public async JdResult<Result> GetOpenIdAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.UserRelatedRpcI18nService.getOpenId"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.UserRelatedRpcI18nService.getOpenId"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<Result>.Unwrap(raw, "result");
+        return await this.client.ExecuteResultAsync<Result>("jingdong.UserRelatedRpcI18nService.getOpenId", request, "result");
     }
 
     public async JdResult<Result> GetOpenIdAsync(string pin) {

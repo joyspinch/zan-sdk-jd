@@ -15,10 +15,7 @@ public class JdActyApi {
 
     // 执行 <c>jingdong.acty.queryRegistrationDataCount</c>。
     public async JdResult<ActyResult> QueryRegistrationDataCountAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.acty.queryRegistrationDataCount"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.acty.queryRegistrationDataCount"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<ActyResult>.Unwrap(raw, "queryregistrationdatacount_result");
+        return await this.client.ExecuteResultAsync<ActyResult>("jingdong.acty.queryRegistrationDataCount", request, "queryregistrationdatacount_result");
     }
 
     public async JdResult<ActyResult> QueryRegistrationDataCountAsync(long skuId, long orderId, string beginDate, string endDate) {

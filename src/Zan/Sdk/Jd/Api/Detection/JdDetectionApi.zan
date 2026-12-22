@@ -15,10 +15,7 @@ public class JdDetectionApi {
 
     // 执行 <c>jingdong.detection.imagesRedLineDetectBatch</c>。
     public async JdResult<ImageBatchDetectResult> ImagesRedLineDetectBatchAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.detection.imagesRedLineDetectBatch"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.detection.imagesRedLineDetectBatch"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<ImageBatchDetectResult>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<ImageBatchDetectResult>("jingdong.detection.imagesRedLineDetectBatch", request, "returnType");
     }
 
 }

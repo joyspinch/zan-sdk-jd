@@ -15,10 +15,7 @@ public class JdImageApi {
 
     // 执行 <c>jingdong.image.read.findFirstImage</c>。
     public async JdResult<Image> ReadFindFirstImageAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.image.read.findFirstImage"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.image.read.findFirstImage"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<Image>.Unwrap(raw, "image");
+        return await this.client.ExecuteResultAsync<Image>("jingdong.image.read.findFirstImage", request, "image");
     }
 
     public async JdResult<Image> ReadFindFirstImageAsync(long wareId, string colorId) {
@@ -30,10 +27,7 @@ public class JdImageApi {
 
     // 执行 <c>jingdong.image.read.findImagesByColor</c>。
     public async JdResult<List<string>> ReadFindImagesByColorAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.image.read.findImagesByColor"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.image.read.findImagesByColor"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<List<string>>.Unwrap(raw, "images");
+        return await this.client.ExecuteResultAsync<List<string>>("jingdong.image.read.findImagesByColor", request, "images");
     }
 
     public async JdResult<List<string>> ReadFindImagesByColorAsync(long wareId, string colorId) {
@@ -45,10 +39,7 @@ public class JdImageApi {
 
     // 执行 <c>jingdong.image.read.findImagesByWareId</c>。
     public async JdResult<List<string>> ReadFindImagesByWareIdAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.image.read.findImagesByWareId"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.image.read.findImagesByWareId"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<List<string>>.Unwrap(raw, "images");
+        return await this.client.ExecuteResultAsync<List<string>>("jingdong.image.read.findImagesByWareId", request, "images");
     }
 
     public async JdResult<List<string>> ReadFindImagesByWareIdAsync(long wareId) {
@@ -59,10 +50,7 @@ public class JdImageApi {
 
     // 执行 <c>jingdong.image.write.delete</c>。
     public async JdResult<bool> WriteDeleteAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.image.write.delete"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.image.write.delete"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<bool>.Unwrap(raw, "success");
+        return await this.client.ExecuteResultAsync<bool>("jingdong.image.write.delete", request, "success");
     }
 
     public async JdResult<bool> WriteDeleteAsync(long wareId, string colorIds, string imgIndexes) {
@@ -75,18 +63,12 @@ public class JdImageApi {
 
     // 执行 <c>jingdong.image.write.updateRectangle</c>。
     public async JdResult<bool> WriteUpdateRectangleAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.image.write.updateRectangle"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.image.write.updateRectangle"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<bool>.Unwrap(raw, "success");
+        return await this.client.ExecuteResultAsync<bool>("jingdong.image.write.updateRectangle", request, "success");
     }
 
     // 执行 <c>jingdong.image.write.update</c>。
     public async JdResult<bool> WriteUpdateAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.image.write.update"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.image.write.update"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<bool>.Unwrap(raw, "success");
+        return await this.client.ExecuteResultAsync<bool>("jingdong.image.write.update", request, "success");
     }
 
 }

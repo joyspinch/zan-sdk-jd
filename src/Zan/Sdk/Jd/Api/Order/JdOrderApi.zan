@@ -15,10 +15,7 @@ public class JdOrderApi {
 
     // 执行 <c>jingdong.order.venderRemark.queryByOrderId</c>。
     public async JdResult<VenderRemarkQueryResult> VenderRemarkQueryByOrderIdAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.order.venderRemark.queryByOrderId"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.order.venderRemark.queryByOrderId"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<VenderRemarkQueryResult>.Unwrap(raw, "venderRemarkQueryResult");
+        return await this.client.ExecuteResultAsync<VenderRemarkQueryResult>("jingdong.order.venderRemark.queryByOrderId", request, "venderRemarkQueryResult");
     }
 
     public async JdResult<VenderRemarkQueryResult> VenderRemarkQueryByOrderIdAsync(string orderId) {

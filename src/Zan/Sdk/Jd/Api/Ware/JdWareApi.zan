@@ -15,12 +15,7 @@ public class JdWareApi {
 
     // 执行 <c>jingdong.ware.productbigfield.get</c>。
     public async WareProductbigfieldGetResponse ProductbigfieldGetAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.ware.productbigfield.get"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.ware.productbigfield.get"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        WareProductbigfieldGetResponse result = Json.Deserialize<WareProductbigfieldGetResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return await this.client.ExecuteModelAsync<WareProductbigfieldGetResponse>("jingdong.ware.productbigfield.get", request);
     }
 
     public async WareProductbigfieldGetResponse ProductbigfieldGetAsync(string skuId, string field) {
@@ -32,10 +27,7 @@ public class JdWareApi {
 
     // 执行 <c>jingdong.ware.productimage.get</c>。
     public async JdResult<List<string>> ProductimageGetAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.ware.productimage.get"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.ware.productimage.get"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<List<string>>.Unwrap(raw, "image_path_list");
+        return await this.client.ExecuteResultAsync<List<string>>("jingdong.ware.productimage.get", request, "image_path_list");
     }
 
     public async JdResult<List<string>> ProductimageGetAsync(string skuId) {
@@ -46,10 +38,7 @@ public class JdWareApi {
 
     // 执行 <c>jingdong.ware.productsort.get</c>。
     public async JdResult<List<string>> ProductsortGetAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.ware.productsort.get"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.ware.productsort.get"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<List<string>>.Unwrap(raw, "product_sorts");
+        return await this.client.ExecuteResultAsync<List<string>>("jingdong.ware.productsort.get", request, "product_sorts");
     }
 
     public async JdResult<List<string>> ProductsortGetAsync(string productSortIds) {
@@ -60,10 +49,7 @@ public class JdWareApi {
 
     // 执行 <c>jingdong.ware.read.findOpReason</c>。
     public async JdResult<OpReason> ReadFindOpReasonAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.ware.read.findOpReason"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.ware.read.findOpReason"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<OpReason>.Unwrap(raw, "opReason");
+        return await this.client.ExecuteResultAsync<OpReason>("jingdong.ware.read.findOpReason", request, "opReason");
     }
 
     public async JdResult<OpReason> ReadFindOpReasonAsync(long wareId, string field) {
@@ -75,10 +61,7 @@ public class JdWareApi {
 
     // 执行 <c>jingdong.ware.read.findWareById</c>。
     public async JdResult<Ware> ReadFindWareByIdAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.ware.read.findWareById"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.ware.read.findWareById"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<Ware>.Unwrap(raw, "ware");
+        return await this.client.ExecuteResultAsync<Ware>("jingdong.ware.read.findWareById", request, "ware");
     }
 
     public async JdResult<Ware> ReadFindWareByIdAsync(long wareId, string field) {
@@ -90,26 +73,17 @@ public class JdWareApi {
 
     // 执行 <c>jingdong.ware.read.searchWare4Recycled</c>。
     public async JdResult<Page> ReadSearchWare4RecycledAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.ware.read.searchWare4Recycled"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.ware.read.searchWare4Recycled"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<Page>.Unwrap(raw, "page");
+        return await this.client.ExecuteResultAsync<Page>("jingdong.ware.read.searchWare4Recycled", request, "page");
     }
 
     // 执行 <c>jingdong.ware.read.searchWare4Valid</c>。
     public async JdResult<Page> ReadSearchWare4ValidAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.ware.read.searchWare4Valid"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.ware.read.searchWare4Valid"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<Page>.Unwrap(raw, "page");
+        return await this.client.ExecuteResultAsync<Page>("jingdong.ware.read.searchWare4Valid", request, "page");
     }
 
     // 执行 <c>jingdong.ware.write.delete</c>。
     public async JdResult<bool> WriteDeleteAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.ware.write.delete"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.ware.write.delete"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<bool>.Unwrap(raw, "success");
+        return await this.client.ExecuteResultAsync<bool>("jingdong.ware.write.delete", request, "success");
     }
 
     public async JdResult<bool> WriteDeleteAsync(long wareId) {
@@ -120,10 +94,7 @@ public class JdWareApi {
 
     // 执行 <c>jingdong.ware.write.upOrDown</c>。
     public async JdResult<bool> WriteUpOrDownAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.ware.write.upOrDown"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.ware.write.upOrDown"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<bool>.Unwrap(raw, "success");
+        return await this.client.ExecuteResultAsync<bool>("jingdong.ware.write.upOrDown", request, "success");
     }
 
     public async JdResult<bool> WriteUpOrDownAsync(string note, long wareId, int opType) {
@@ -136,10 +107,7 @@ public class JdWareApi {
 
     // 执行 <c>jingdong.ware.write.updateWareStatusByTimer</c>。
     public async JdResult<bool> WriteUpdateWareStatusByTimerAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.ware.write.updateWareStatusByTimer"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.ware.write.updateWareStatusByTimer"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<bool>.Unwrap(raw, "success");
+        return await this.client.ExecuteResultAsync<bool>("jingdong.ware.write.updateWareStatusByTimer", request, "success");
     }
 
     public async JdResult<bool> WriteUpdateWareStatusByTimerAsync(long wareId, long upTime, long downTime) {
@@ -152,10 +120,7 @@ public class JdWareApi {
 
     // 执行 <c>jingdong.ware.write.updateWareTitle</c>。
     public async JdResult<bool> WriteUpdateWareTitleAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.ware.write.updateWareTitle"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.ware.write.updateWareTitle"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<bool>.Unwrap(raw, "success");
+        return await this.client.ExecuteResultAsync<bool>("jingdong.ware.write.updateWareTitle", request, "success");
     }
 
     public async JdResult<bool> WriteUpdateWareTitleAsync(long wareId, string title) {

@@ -15,10 +15,7 @@ public class JdFinanceopenapiApi {
 
     // 执行 <c>jingdong.financeopenapi.account.allbalance.get</c>。
     public async JdResult<OpenApiResDto> AccountAllbalanceGetAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.financeopenapi.account.allbalance.get"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.financeopenapi.account.allbalance.get"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<OpenApiResDto>.Unwrap(raw, "data");
+        return await this.client.ExecuteResultAsync<OpenApiResDto>("jingdong.financeopenapi.account.allbalance.get", request, "data");
     }
 
     public async JdResult<OpenApiResDto> AccountAllbalanceGetAsync() {
@@ -27,34 +24,22 @@ public class JdFinanceopenapiApi {
 
     // 执行 <c>jingdong.financeopenapi.account.awardassign.list</c>。
     public async JdResult<OpenApiResDto> AccountAwardassignListAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.financeopenapi.account.awardassign.list"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.financeopenapi.account.awardassign.list"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<OpenApiResDto>.Unwrap(raw, "data");
+        return await this.client.ExecuteResultAsync<OpenApiResDto>("jingdong.financeopenapi.account.awardassign.list", request, "data");
     }
 
     // 执行 <c>jingdong.financeopenapi.account.awardrecharge.list</c>。
     public async JdResult<OpenApiResDto> AccountAwardrechargeListAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.financeopenapi.account.awardrecharge.list"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.financeopenapi.account.awardrecharge.list"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<OpenApiResDto>.Unwrap(raw, "data");
+        return await this.client.ExecuteResultAsync<OpenApiResDto>("jingdong.financeopenapi.account.awardrecharge.list", request, "data");
     }
 
     // 执行 <c>jingdong.financeopenapi.account.cashassign.list</c>。
     public async JdResult<OpenApiResDto> AccountCashassignListAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.financeopenapi.account.cashassign.list"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.financeopenapi.account.cashassign.list"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<OpenApiResDto>.Unwrap(raw, "data");
+        return await this.client.ExecuteResultAsync<OpenApiResDto>("jingdong.financeopenapi.account.cashassign.list", request, "data");
     }
 
     // 执行 <c>jingdong.financeopenapi.account.cashrecharge.list</c>。
     public async JdResult<OpenApiResDto> AccountCashrechargeListAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.financeopenapi.account.cashrecharge.list"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.financeopenapi.account.cashrecharge.list"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<OpenApiResDto>.Unwrap(raw, "data");
+        return await this.client.ExecuteResultAsync<OpenApiResDto>("jingdong.financeopenapi.account.cashrecharge.list", request, "data");
     }
 
     public async JdResult<OpenApiResDto> AccountCashrechargeListAsync(string beginDate, string endDate, string page, string pageSize) {
@@ -68,18 +53,12 @@ public class JdFinanceopenapiApi {
 
     // 执行 <c>jingdong.financeopenapi.account.commissionrecharge.list</c>。
     public async JdResult<OpenApiResDto> AccountCommissionrechargeListAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.financeopenapi.account.commissionrecharge.list"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.financeopenapi.account.commissionrecharge.list"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<OpenApiResDto>.Unwrap(raw, "data");
+        return await this.client.ExecuteResultAsync<OpenApiResDto>("jingdong.financeopenapi.account.commissionrecharge.list", request, "data");
     }
 
     // 执行 <c>jingdong.financeopenapi.account.vms.list</c>。
     public async JdResult<OpenApiResDto> AccountVmsListAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.financeopenapi.account.vms.list"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.financeopenapi.account.vms.list"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<OpenApiResDto>.Unwrap(raw, "data");
+        return await this.client.ExecuteResultAsync<OpenApiResDto>("jingdong.financeopenapi.account.vms.list", request, "data");
     }
 
     public async JdResult<OpenApiResDto> AccountVmsListAsync(string beginDate, string endDate, string page, string pageSize) {
@@ -93,18 +72,12 @@ public class JdFinanceopenapiApi {
 
     // 执行 <c>jingdong.financeopenapi.cost.list</c>。
     public async JdResult<OpenApiResDto> CostListAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.financeopenapi.cost.list"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.financeopenapi.cost.list"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<OpenApiResDto>.Unwrap(raw, "data");
+        return await this.client.ExecuteResultAsync<OpenApiResDto>("jingdong.financeopenapi.cost.list", request, "data");
     }
 
     // 执行 <c>jingdong.financeopenapi.subaccount.allbalance.get</c>。
     public async JdResult<OpenApiResDto> SubaccountAllbalanceGetAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.financeopenapi.subaccount.allbalance.get"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.financeopenapi.subaccount.allbalance.get"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<OpenApiResDto>.Unwrap(raw, "data");
+        return await this.client.ExecuteResultAsync<OpenApiResDto>("jingdong.financeopenapi.subaccount.allbalance.get", request, "data");
     }
 
     public async JdResult<OpenApiResDto> SubaccountAllbalanceGetAsync(string subPin) {
@@ -115,10 +88,7 @@ public class JdFinanceopenapiApi {
 
     // 执行 <c>jingdong.financeopenapi.subaccount.daycost.get</c>。
     public async JdResult<OpenApiResDto> SubaccountDaycostGetAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.financeopenapi.subaccount.daycost.get"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.financeopenapi.subaccount.daycost.get"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<OpenApiResDto>.Unwrap(raw, "data");
+        return await this.client.ExecuteResultAsync<OpenApiResDto>("jingdong.financeopenapi.subaccount.daycost.get", request, "data");
     }
 
     public async JdResult<OpenApiResDto> SubaccountDaycostGetAsync(string subPin, int showday) {
@@ -130,18 +100,12 @@ public class JdFinanceopenapiApi {
 
     // 执行 <c>jingdong.financeopenapi.subaccount.freeze.list</c>。
     public async JdResult<OpenApiResDto> SubaccountFreezeListAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.financeopenapi.subaccount.freeze.list"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.financeopenapi.subaccount.freeze.list"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<OpenApiResDto>.Unwrap(raw, "data");
+        return await this.client.ExecuteResultAsync<OpenApiResDto>("jingdong.financeopenapi.subaccount.freeze.list", request, "data");
     }
 
     // 执行 <c>jingdong.financeopenapi.subproduct.brandbalance.get</c>。
     public async JdResult<OpenApiResDto> SubproductBrandbalanceGetAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.financeopenapi.subproduct.brandbalance.get"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.financeopenapi.subproduct.brandbalance.get"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<OpenApiResDto>.Unwrap(raw, "data");
+        return await this.client.ExecuteResultAsync<OpenApiResDto>("jingdong.financeopenapi.subproduct.brandbalance.get", request, "data");
     }
 
     public async JdResult<OpenApiResDto> SubproductBrandbalanceGetAsync(string subPin) {
@@ -152,10 +116,7 @@ public class JdFinanceopenapiApi {
 
     // 执行 <c>jingdong.financeopenapi.subproduct.jrwbalance.get</c>。
     public async JdResult<OpenApiResDto> SubproductJrwbalanceGetAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.financeopenapi.subproduct.jrwbalance.get"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.financeopenapi.subproduct.jrwbalance.get"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<OpenApiResDto>.Unwrap(raw, "data");
+        return await this.client.ExecuteResultAsync<OpenApiResDto>("jingdong.financeopenapi.subproduct.jrwbalance.get", request, "data");
     }
 
     public async JdResult<OpenApiResDto> SubproductJrwbalanceGetAsync(string subPin) {
@@ -166,10 +127,7 @@ public class JdFinanceopenapiApi {
 
     // 执行 <c>jingdong.financeopenapi.subproduct.jtkbalance.get</c>。
     public async JdResult<OpenApiResDto> SubproductJtkbalanceGetAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.financeopenapi.subproduct.jtkbalance.get"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.financeopenapi.subproduct.jtkbalance.get"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<OpenApiResDto>.Unwrap(raw, "data");
+        return await this.client.ExecuteResultAsync<OpenApiResDto>("jingdong.financeopenapi.subproduct.jtkbalance.get", request, "data");
     }
 
     public async JdResult<OpenApiResDto> SubproductJtkbalanceGetAsync(string subPin) {
@@ -180,10 +138,7 @@ public class JdFinanceopenapiApi {
 
     // 执行 <c>jingdong.financeopenapi.subproduct.ztbalance.get</c>。
     public async JdResult<OpenApiResDto> SubproductZtbalanceGetAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.financeopenapi.subproduct.ztbalance.get"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.financeopenapi.subproduct.ztbalance.get"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<OpenApiResDto>.Unwrap(raw, "data");
+        return await this.client.ExecuteResultAsync<OpenApiResDto>("jingdong.financeopenapi.subproduct.ztbalance.get", request, "data");
     }
 
     public async JdResult<OpenApiResDto> SubproductZtbalanceGetAsync(string subPin) {

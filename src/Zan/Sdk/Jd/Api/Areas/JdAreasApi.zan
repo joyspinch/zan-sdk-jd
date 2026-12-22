@@ -15,10 +15,7 @@ public class JdAreasApi {
 
     // 执行 <c>jingdong.areas.city.get</c>。
     public async JdResult<BaseAreaServiceResponse> CityGetAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.areas.city.get"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.areas.city.get"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<BaseAreaServiceResponse>.Unwrap(raw, "baseAreaServiceResponse");
+        return await this.client.ExecuteResultAsync<BaseAreaServiceResponse>("jingdong.areas.city.get", request, "baseAreaServiceResponse");
     }
 
     public async JdResult<BaseAreaServiceResponse> CityGetAsync(int parentId) {
@@ -29,10 +26,7 @@ public class JdAreasApi {
 
     // 执行 <c>jingdong.areas.province.get</c>。
     public async JdResult<BaseAreaServiceResponse> ProvinceGetAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.areas.province.get"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.areas.province.get"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<BaseAreaServiceResponse>.Unwrap(raw, "baseAreaServiceResponse");
+        return await this.client.ExecuteResultAsync<BaseAreaServiceResponse>("jingdong.areas.province.get", request, "baseAreaServiceResponse");
     }
 
     public async JdResult<BaseAreaServiceResponse> ProvinceGetAsync() {

@@ -15,10 +15,7 @@ public class JdSkuApi {
 
     // 执行 <c>jingdong.sku.read.findSkuById</c>。
     public async JdResult<Sku> ReadFindSkuByIdAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.sku.read.findSkuById"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.sku.read.findSkuById"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<Sku>.Unwrap(raw, "sku");
+        return await this.client.ExecuteResultAsync<Sku>("jingdong.sku.read.findSkuById", request, "sku");
     }
 
     public async JdResult<Sku> ReadFindSkuByIdAsync(long skuId, string field) {
@@ -30,10 +27,7 @@ public class JdSkuApi {
 
     // 执行 <c>jingdong.sku.read.searchSkuList</c>。
     public async JdResult<Page> ReadSearchSkuListAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.sku.read.searchSkuList"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.sku.read.searchSkuList"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<Page>.Unwrap(raw, "page");
+        return await this.client.ExecuteResultAsync<Page>("jingdong.sku.read.searchSkuList", request, "page");
     }
 
 }

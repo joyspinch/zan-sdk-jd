@@ -15,10 +15,7 @@ public class JdAdsApi {
 
     // 执行 <c>jingdong.ads.dsp.material.openapi.deleteByMaterialId</c>。
     public async JdResult<CreativeResult> DspMaterialOpenapiDeleteByMaterialIdAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.ads.dsp.material.openapi.deleteByMaterialId"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.ads.dsp.material.openapi.deleteByMaterialId"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<CreativeResult>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<CreativeResult>("jingdong.ads.dsp.material.openapi.deleteByMaterialId", request, "returnType");
     }
 
     public async JdResult<CreativeResult> DspMaterialOpenapiDeleteByMaterialIdAsync(string authType, string accessPin, long materialId) {
@@ -31,10 +28,7 @@ public class JdAdsApi {
 
     // 执行 <c>jingdong.ads.dsp.material.openapi.findMaterialById</c>。
     public async JdResult<CreativeResult> DspMaterialOpenapiFindMaterialByIdAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.ads.dsp.material.openapi.findMaterialById"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.ads.dsp.material.openapi.findMaterialById"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<CreativeResult>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<CreativeResult>("jingdong.ads.dsp.material.openapi.findMaterialById", request, "returnType");
     }
 
     public async JdResult<CreativeResult> DspMaterialOpenapiFindMaterialByIdAsync(string authType, string accessPin, long materialId) {
@@ -47,18 +41,12 @@ public class JdAdsApi {
 
     // 执行 <c>jingdong.ads.dsp.material.openapi.getMaterialList</c>。
     public async JdResult<CreativeResult> DspMaterialOpenapiGetMaterialListAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.ads.dsp.material.openapi.getMaterialList"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.ads.dsp.material.openapi.getMaterialList"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<CreativeResult>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<CreativeResult>("jingdong.ads.dsp.material.openapi.getMaterialList", request, "returnType");
     }
 
     // 执行 <c>jingdong.ads.dsp.material.openapi.getMaterialResource</c>。
     public async JdResult<CreativeResult> DspMaterialOpenapiGetMaterialResourceAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.ads.dsp.material.openapi.getMaterialResource"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.ads.dsp.material.openapi.getMaterialResource"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<CreativeResult>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<CreativeResult>("jingdong.ads.dsp.material.openapi.getMaterialResource", request, "returnType");
     }
 
     public async JdResult<CreativeResult> DspMaterialOpenapiGetMaterialResourceAsync(string authType, string accessPin) {
@@ -70,34 +58,22 @@ public class JdAdsApi {
 
     // 执行 <c>jingdong.ads.dsp.rtb.featured.addCampaign</c>。
     public async JdResult<Result> DspRtbFeaturedAddCampaignAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.ads.dsp.rtb.featured.addCampaign"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.ads.dsp.rtb.featured.addCampaign"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<Result>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<Result>("jingdong.ads.dsp.rtb.featured.addCampaign", request, "returnType");
     }
 
     // 执行 <c>jingdong.ads.dsp.rtb.featured.bindCrowd</c>。
     public async JdResult<Result> DspRtbFeaturedBindCrowdAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.ads.dsp.rtb.featured.bindCrowd"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.ads.dsp.rtb.featured.bindCrowd"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<Result>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<Result>("jingdong.ads.dsp.rtb.featured.bindCrowd", request, "returnType");
     }
 
     // 执行 <c>jingdong.ads.dsp.rtb.featured.bindMaterial</c>。
     public async JdResult<Result> DspRtbFeaturedBindMaterialAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.ads.dsp.rtb.featured.bindMaterial"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.ads.dsp.rtb.featured.bindMaterial"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<Result>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<Result>("jingdong.ads.dsp.rtb.featured.bindMaterial", request, "returnType");
     }
 
     // 执行 <c>jingdong.ads.dsp.rtb.featured.deleteCampaign</c>。
     public async JdResult<Result> DspRtbFeaturedDeleteCampaignAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.ads.dsp.rtb.featured.deleteCampaign"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.ads.dsp.rtb.featured.deleteCampaign"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<Result>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<Result>("jingdong.ads.dsp.rtb.featured.deleteCampaign", request, "returnType");
     }
 
     public async JdResult<Result> DspRtbFeaturedDeleteCampaignAsync(string ids, string accessPin, string authType, string platformBusinessType) {
@@ -111,58 +87,37 @@ public class JdAdsApi {
 
     // 执行 <c>jingdong.ads.dsp.rtb.featured.getPosPackageList</c>。
     public async JdResult<Result> DspRtbFeaturedGetPosPackageListAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.ads.dsp.rtb.featured.getPosPackageList"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.ads.dsp.rtb.featured.getPosPackageList"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<Result>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<Result>("jingdong.ads.dsp.rtb.featured.getPosPackageList", request, "returnType");
     }
 
     // 执行 <c>jingdong.ads.dsp.rtb.featured.posPackageList</c>。
     public async JdResult<Result> DspRtbFeaturedPosPackageListAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.ads.dsp.rtb.featured.posPackageList"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.ads.dsp.rtb.featured.posPackageList"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<Result>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<Result>("jingdong.ads.dsp.rtb.featured.posPackageList", request, "returnType");
     }
 
     // 执行 <c>jingdong.ads.dsp.rtb.featured.updateCampaignName</c>。
     public async JdResult<Result> DspRtbFeaturedUpdateCampaignNameAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.ads.dsp.rtb.featured.updateCampaignName"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.ads.dsp.rtb.featured.updateCampaignName"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<Result>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<Result>("jingdong.ads.dsp.rtb.featured.updateCampaignName", request, "returnType");
     }
 
     // 执行 <c>jingdong.ads.dsp.rtb.featured.updateCampaignStatus</c>。
     public async JdResult<Result> DspRtbFeaturedUpdateCampaignStatusAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.ads.dsp.rtb.featured.updateCampaignStatus"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.ads.dsp.rtb.featured.updateCampaignStatus"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<Result>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<Result>("jingdong.ads.dsp.rtb.featured.updateCampaignStatus", request, "returnType");
     }
 
     // 执行 <c>jingdong.ads.dsp.rtb.featured.updateDate</c>。
     public async JdResult<Result> DspRtbFeaturedUpdateDateAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.ads.dsp.rtb.featured.updateDate"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.ads.dsp.rtb.featured.updateDate"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<Result>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<Result>("jingdong.ads.dsp.rtb.featured.updateDate", request, "returnType");
     }
 
     // 执行 <c>jingdong.ads.dsp.rtb.featured.updateTimeRangePriceCoef</c>。
     public async JdResult<Result> DspRtbFeaturedUpdateTimeRangePriceCoefAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.ads.dsp.rtb.featured.updateTimeRangePriceCoef"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.ads.dsp.rtb.featured.updateTimeRangePriceCoef"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<Result>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<Result>("jingdong.ads.dsp.rtb.featured.updateTimeRangePriceCoef", request, "returnType");
     }
 
     // 执行 <c>jingdong.ads.dsp.rtb.ht.listCampaignsByPin</c>。
     public async JdResult<Result> DspRtbHtListCampaignsByPinAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.ads.dsp.rtb.ht.listCampaignsByPin"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.ads.dsp.rtb.ht.listCampaignsByPin"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<Result>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<Result>("jingdong.ads.dsp.rtb.ht.listCampaignsByPin", request, "returnType");
     }
 
     public async JdResult<Result> DspRtbHtListCampaignsByPinAsync() {
@@ -171,10 +126,7 @@ public class JdAdsApi {
 
     // 执行 <c>jingdong.ads.dsp.rtb.keyword.findKeyWordHistory</c>。
     public async JdResult<Result> DspRtbKeywordFindKeyWordHistoryAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.ads.dsp.rtb.keyword.findKeyWordHistory"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.ads.dsp.rtb.keyword.findKeyWordHistory"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<Result>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<Result>("jingdong.ads.dsp.rtb.keyword.findKeyWordHistory", request, "returnType");
     }
 
     public async JdResult<Result> DspRtbKeywordFindKeyWordHistoryAsync(string accessPin, string authType, string platformBusinessType) {
@@ -187,90 +139,57 @@ public class JdAdsApi {
 
     // 执行 <c>jingdong.ads.dsp.rtb.kuaiche.campaign.updateTimeRangePriceCoef</c>。
     public async JdResult<Result> DspRtbKuaicheCampaignUpdateTimeRangePriceCoefAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.ads.dsp.rtb.kuaiche.campaign.updateTimeRangePriceCoef"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.ads.dsp.rtb.kuaiche.campaign.updateTimeRangePriceCoef"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<Result>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<Result>("jingdong.ads.dsp.rtb.kuaiche.campaign.updateTimeRangePriceCoef", request, "returnType");
     }
 
     // 执行 <c>jingdong.ads.dsp.rtb.kuaiche.queryPriceSuggest</c>。
     public async JdResult<Result> DspRtbKuaicheQueryPriceSuggestAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.ads.dsp.rtb.kuaiche.queryPriceSuggest"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.ads.dsp.rtb.kuaiche.queryPriceSuggest"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<Result>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<Result>("jingdong.ads.dsp.rtb.kuaiche.queryPriceSuggest", request, "returnType");
     }
 
     // 执行 <c>jingdong.ads.dsp.rtb.shopkeyword.list</c>。
     public async JdResult<Result> DspRtbShopkeywordListAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.ads.dsp.rtb.shopkeyword.list"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.ads.dsp.rtb.shopkeyword.list"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<Result>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<Result>("jingdong.ads.dsp.rtb.shopkeyword.list", request, "returnType");
     }
 
     // 执行 <c>jingdong.ads.dsp.rtb.tp.batchDeleteDmp</c>。
     public async JdResult<Result> DspRtbTpBatchDeleteDmpAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.ads.dsp.rtb.tp.batchDeleteDmp"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.ads.dsp.rtb.tp.batchDeleteDmp"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<Result>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<Result>("jingdong.ads.dsp.rtb.tp.batchDeleteDmp", request, "returnType");
     }
 
     // 执行 <c>jingdong.ads.dsp.rtb.tp.batchUpdateAdGroupStatus</c>。
     public async JdResult<Result> DspRtbTpBatchUpdateAdGroupStatusAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.ads.dsp.rtb.tp.batchUpdateAdGroupStatus"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.ads.dsp.rtb.tp.batchUpdateAdGroupStatus"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<Result>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<Result>("jingdong.ads.dsp.rtb.tp.batchUpdateAdGroupStatus", request, "returnType");
     }
 
     // 执行 <c>jingdong.ads.dsp.rtb.tp.batchUpdateDmpPrice</c>。
     public async JdResult<Result> DspRtbTpBatchUpdateDmpPriceAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.ads.dsp.rtb.tp.batchUpdateDmpPrice"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.ads.dsp.rtb.tp.batchUpdateDmpPrice"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<Result>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<Result>("jingdong.ads.dsp.rtb.tp.batchUpdateDmpPrice", request, "returnType");
     }
 
     // 执行 <c>jingdong.ads.dsp.rtb.tp.batchUpdatePosPackageCoef</c>。
     public async JdResult<Result> DspRtbTpBatchUpdatePosPackageCoefAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.ads.dsp.rtb.tp.batchUpdatePosPackageCoef"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.ads.dsp.rtb.tp.batchUpdatePosPackageCoef"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<Result>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<Result>("jingdong.ads.dsp.rtb.tp.batchUpdatePosPackageCoef", request, "returnType");
     }
 
     // 执行 <c>jingdong.ads.dsp.rtb.tp.updateAdGroupName</c>。
     public async JdResult<Result> DspRtbTpUpdateAdGroupNameAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.ads.dsp.rtb.tp.updateAdGroupName"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.ads.dsp.rtb.tp.updateAdGroupName"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<Result>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<Result>("jingdong.ads.dsp.rtb.tp.updateAdGroupName", request, "returnType");
     }
 
     // 执行 <c>jingdong.ads.dsp.rtb.tp.updateDate</c>。
     public async JdResult<Result> DspRtbTpUpdateDateAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.ads.dsp.rtb.tp.updateDate"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.ads.dsp.rtb.tp.updateDate"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<Result>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<Result>("jingdong.ads.dsp.rtb.tp.updateDate", request, "returnType");
     }
 
     // 执行 <c>jingdong.ads.dsp.rtb.tp.updateTimeRangePriceCoef</c>。
     public async JdResult<Result> DspRtbTpUpdateTimeRangePriceCoefAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.ads.dsp.rtb.tp.updateTimeRangePriceCoef"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.ads.dsp.rtb.tp.updateTimeRangePriceCoef"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<Result>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<Result>("jingdong.ads.dsp.rtb.tp.updateTimeRangePriceCoef", request, "returnType");
     }
 
     // 执行 <c>jingdong.ads.dsp.trace.get</c>。
     public async JdResult<DailiSoaResult> DspTraceGetAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.ads.dsp.trace.get"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.ads.dsp.trace.get"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<DailiSoaResult>.Unwrap(raw, "result");
+        return await this.client.ExecuteResultAsync<DailiSoaResult>("jingdong.ads.dsp.trace.get", request, "result");
     }
 
     public async JdResult<DailiSoaResult> DspTraceGetAsync() {
@@ -279,130 +198,82 @@ public class JdAdsApi {
 
     // 执行 <c>jingdong.ads.ibg.UniversalJosService.account.query</c>。
     public async JdResult<ResponseMessage> IbgUniversalJosServiceAccountQueryAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.ads.ibg.UniversalJosService.account.query"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.ads.ibg.UniversalJosService.account.query"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<ResponseMessage>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<ResponseMessage>("jingdong.ads.ibg.UniversalJosService.account.query", request, "returnType");
     }
 
     // 执行 <c>jingdong.ads.ibg.UniversalJosService.ad.query</c>。
     public async JdResult<ResponseMessage> IbgUniversalJosServiceAdQueryAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.ads.ibg.UniversalJosService.ad.query"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.ads.ibg.UniversalJosService.ad.query"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<ResponseMessage>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<ResponseMessage>("jingdong.ads.ibg.UniversalJosService.ad.query", request, "returnType");
     }
 
     // 执行 <c>jingdong.ads.ibg.UniversalJosService.agentActivity.v1</c>。
     public async JdResult<ResponseMessage> IbgUniversalJosServiceAgentActivityV1Async(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.ads.ibg.UniversalJosService.agentActivity.v1"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.ads.ibg.UniversalJosService.agentActivity.v1"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<ResponseMessage>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<ResponseMessage>("jingdong.ads.ibg.UniversalJosService.agentActivity.v1", request, "returnType");
     }
 
     // 执行 <c>jingdong.ads.ibg.UniversalJosService.agentDetail.v1</c>。
     public async JdResult<ResponseMessage> IbgUniversalJosServiceAgentDetailV1Async(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.ads.ibg.UniversalJosService.agentDetail.v1"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.ads.ibg.UniversalJosService.agentDetail.v1"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<ResponseMessage>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<ResponseMessage>("jingdong.ads.ibg.UniversalJosService.agentDetail.v1", request, "returnType");
     }
 
     // 执行 <c>jingdong.ads.ibg.UniversalJosService.campaign.query</c>。
     public async JdResult<ResponseMessage> IbgUniversalJosServiceCampaignQueryAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.ads.ibg.UniversalJosService.campaign.query"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.ads.ibg.UniversalJosService.campaign.query"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<ResponseMessage>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<ResponseMessage>("jingdong.ads.ibg.UniversalJosService.campaign.query", request, "returnType");
     }
 
     // 执行 <c>jingdong.ads.ibg.UniversalJosService.dmpDetail.v1</c>。
     public async JdResult<ResponseMessage> IbgUniversalJosServiceDmpDetailV1Async(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.ads.ibg.UniversalJosService.dmpDetail.v1"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.ads.ibg.UniversalJosService.dmpDetail.v1"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<ResponseMessage>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<ResponseMessage>("jingdong.ads.ibg.UniversalJosService.dmpDetail.v1", request, "returnType");
     }
 
     // 执行 <c>jingdong.ads.ibg.UniversalJosService.dmpList.v1</c>。
     public async JdResult<ResponseMessage> IbgUniversalJosServiceDmpListV1Async(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.ads.ibg.UniversalJosService.dmpList.v1"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.ads.ibg.UniversalJosService.dmpList.v1"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<ResponseMessage>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<ResponseMessage>("jingdong.ads.ibg.UniversalJosService.dmpList.v1", request, "returnType");
     }
 
     // 执行 <c>jingdong.ads.ibg.UniversalJosService.group.query</c>。
     public async JdResult<ResponseMessage> IbgUniversalJosServiceGroupQueryAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.ads.ibg.UniversalJosService.group.query"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.ads.ibg.UniversalJosService.group.query"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<ResponseMessage>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<ResponseMessage>("jingdong.ads.ibg.UniversalJosService.group.query", request, "returnType");
     }
 
     // 执行 <c>jingdong.ads.ibg.UniversalJosService.keyword.query</c>。
     public async JdResult<ResponseMessage> IbgUniversalJosServiceKeywordQueryAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.ads.ibg.UniversalJosService.keyword.query"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.ads.ibg.UniversalJosService.keyword.query"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<ResponseMessage>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<ResponseMessage>("jingdong.ads.ibg.UniversalJosService.keyword.query", request, "returnType");
     }
 
     // 执行 <c>jingdong.ads.ibg.UniversalJosService.location.query</c>。
     public async JdResult<ResponseMessage> IbgUniversalJosServiceLocationQueryAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.ads.ibg.UniversalJosService.location.query"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.ads.ibg.UniversalJosService.location.query"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<ResponseMessage>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<ResponseMessage>("jingdong.ads.ibg.UniversalJosService.location.query", request, "returnType");
     }
 
     // 执行 <c>jingdong.ads.ibg.UniversalJosService.order.query</c>。
     public async JdResult<ResponseMessage> IbgUniversalJosServiceOrderQueryAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.ads.ibg.UniversalJosService.order.query"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.ads.ibg.UniversalJosService.order.query"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<ResponseMessage>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<ResponseMessage>("jingdong.ads.ibg.UniversalJosService.order.query", request, "returnType");
     }
 
     // 执行 <c>jingdong.ads.ibg.UniversalJosService.package.query</c>。
     public async JdResult<ResponseMessage> IbgUniversalJosServicePackageQueryAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.ads.ibg.UniversalJosService.package.query"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.ads.ibg.UniversalJosService.package.query"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<ResponseMessage>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<ResponseMessage>("jingdong.ads.ibg.UniversalJosService.package.query", request, "returnType");
     }
 
     // 执行 <c>jingdong.ads.ibg.UniversalJosService.searchWord.query</c>。
     public async JdResult<ResponseMessage> IbgUniversalJosServiceSearchWordQueryAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.ads.ibg.UniversalJosService.searchWord.query"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.ads.ibg.UniversalJosService.searchWord.query"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<ResponseMessage>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<ResponseMessage>("jingdong.ads.ibg.UniversalJosService.searchWord.query", request, "returnType");
     }
 
     // 执行 <c>jingdong.ads.ibg.UniversalJosService.skuDelivery.query</c>。
     public async JdResult<ResponseMessage> IbgUniversalJosServiceSkuDeliveryQueryAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.ads.ibg.UniversalJosService.skuDelivery.query"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.ads.ibg.UniversalJosService.skuDelivery.query"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<ResponseMessage>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<ResponseMessage>("jingdong.ads.ibg.UniversalJosService.skuDelivery.query", request, "returnType");
     }
 
     // 执行 <c>jingdong.ads.ibg.UniversalJosService.sku.query</c>。
     public async JdResult<ResponseMessage> IbgUniversalJosServiceSkuQueryAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.ads.ibg.UniversalJosService.sku.query"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.ads.ibg.UniversalJosService.sku.query"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<ResponseMessage>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<ResponseMessage>("jingdong.ads.ibg.UniversalJosService.sku.query", request, "returnType");
     }
 
     // 执行 <c>jingdong.ads.ibg.UniversalJosService.trend.query</c>。
     public async JdResult<ResponseMessage> IbgUniversalJosServiceTrendQueryAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.ads.ibg.UniversalJosService.trend.query"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.ads.ibg.UniversalJosService.trend.query"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<ResponseMessage>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<ResponseMessage>("jingdong.ads.ibg.UniversalJosService.trend.query", request, "returnType");
     }
 
 }

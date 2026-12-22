@@ -15,34 +15,22 @@ public class JdSellerApi {
 
     // 执行 <c>jingdong.seller.coupon.read.getCouponCount</c>。
     public async JdResult<int> CouponReadGetCouponCountAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.seller.coupon.read.getCouponCount"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.seller.coupon.read.getCouponCount"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<int>.Unwrap(raw, "getcouponcount_result");
+        return await this.client.ExecuteResultAsync<int>("jingdong.seller.coupon.read.getCouponCount", request, "getcouponcount_result");
     }
 
     // 执行 <c>jingdong.seller.coupon.read.getCouponList</c>。
     public async JdResult<List<string>> CouponReadGetCouponListAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.seller.coupon.read.getCouponList"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.seller.coupon.read.getCouponList"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<List<string>>.Unwrap(raw, "couponList");
+        return await this.client.ExecuteResultAsync<List<string>>("jingdong.seller.coupon.read.getCouponList", request, "couponList");
     }
 
     // 执行 <c>jingdong.seller.promotion.activitymode.add</c>。
     public async JdResult<long> PromotionActivitymodeAddAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.seller.promotion.activitymode.add"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.seller.promotion.activitymode.add"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<long>.Unwrap(raw, "id");
+        return await this.client.ExecuteResultAsync<long>("jingdong.seller.promotion.activitymode.add", request, "id");
     }
 
     // 执行 <c>jingdong.seller.promotion.activitymode.get</c>。
     public async JdResult<ActivityModeVO> PromotionActivitymodeGetAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.seller.promotion.activitymode.get"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.seller.promotion.activitymode.get"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<ActivityModeVO>.Unwrap(raw, "activity_mode");
+        return await this.client.ExecuteResultAsync<ActivityModeVO>("jingdong.seller.promotion.activitymode.get", request, "activity_mode");
     }
 
     public async JdResult<ActivityModeVO> PromotionActivitymodeGetAsync(long promoId) {
@@ -53,18 +41,12 @@ public class JdSellerApi {
 
     // 执行 <c>jingdong.seller.promotion.add</c>。
     public async JdResult<long> PromotionAddAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.seller.promotion.add"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.seller.promotion.add"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<long>.Unwrap(raw, "promo_id");
+        return await this.client.ExecuteResultAsync<long>("jingdong.seller.promotion.add", request, "promo_id");
     }
 
     // 执行 <c>jingdong.seller.promotion.check</c>。
     public async JdResult<int> PromotionCheckAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.seller.promotion.check"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.seller.promotion.check"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<int>.Unwrap(raw, "count");
+        return await this.client.ExecuteResultAsync<int>("jingdong.seller.promotion.check", request, "count");
     }
 
     public async JdResult<int> PromotionCheckAsync(long promoId, int status) {
@@ -76,10 +58,7 @@ public class JdSellerApi {
 
     // 执行 <c>jingdong.seller.promotion.commit</c>。
     public async JdResult<bool> PromotionCommitAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.seller.promotion.commit"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.seller.promotion.commit"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<bool>.Unwrap(raw, "success");
+        return await this.client.ExecuteResultAsync<bool>("jingdong.seller.promotion.commit", request, "success");
     }
 
     public async JdResult<bool> PromotionCommitAsync(long promoId) {
@@ -90,10 +69,7 @@ public class JdSellerApi {
 
     // 执行 <c>jingdong.seller.promotion.delete</c>。
     public async JdResult<int> PromotionDeleteAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.seller.promotion.delete"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.seller.promotion.delete"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<int>.Unwrap(raw, "count");
+        return await this.client.ExecuteResultAsync<int>("jingdong.seller.promotion.delete", request, "count");
     }
 
     public async JdResult<int> PromotionDeleteAsync(long promoId) {
@@ -104,10 +80,7 @@ public class JdSellerApi {
 
     // 执行 <c>jingdong.seller.promotion.get</c>。
     public async JdResult<PromotionVO> PromotionGetAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.seller.promotion.get"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.seller.promotion.get"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<PromotionVO>.Unwrap(raw, "promotion_v_o");
+        return await this.client.ExecuteResultAsync<PromotionVO>("jingdong.seller.promotion.get", request, "promotion_v_o");
     }
 
     public async JdResult<PromotionVO> PromotionGetAsync(long promoId) {
@@ -118,20 +91,12 @@ public class JdSellerApi {
 
     // 执行 <c>jingdong.seller.promotion.list</c>。
     public async SellerPromotionListResponse PromotionListAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.seller.promotion.list"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.seller.promotion.list"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        SellerPromotionListResponse result = Json.Deserialize<SellerPromotionListResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return await this.client.ExecuteModelAsync<SellerPromotionListResponse>("jingdong.seller.promotion.list", request);
     }
 
     // 执行 <c>jingdong.seller.promotion.ordermode.list</c>。
     public async JdResult<List<string>> PromotionOrdermodeListAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.seller.promotion.ordermode.list"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.seller.promotion.ordermode.list"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<List<string>>.Unwrap(raw, "promo_order_mode_v_os");
+        return await this.client.ExecuteResultAsync<List<string>>("jingdong.seller.promotion.ordermode.list", request, "promo_order_mode_v_os");
     }
 
     public async JdResult<List<string>> PromotionOrdermodeListAsync(long promoId) {
@@ -142,26 +107,17 @@ public class JdSellerApi {
 
     // 执行 <c>jingdong.seller.promotion.sku.add</c>。
     public async JdResult<List<string>> PromotionSkuAddAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.seller.promotion.sku.add"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.seller.promotion.sku.add"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<List<string>>.Unwrap(raw, "ids");
+        return await this.client.ExecuteResultAsync<List<string>>("jingdong.seller.promotion.sku.add", request, "ids");
     }
 
     // 执行 <c>jingdong.seller.promotion.v2.count</c>。
     public async JdResult<int> PromotionV2CountAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.seller.promotion.v2.count"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.seller.promotion.v2.count"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<int>.Unwrap(raw, "promotion_count");
+        return await this.client.ExecuteResultAsync<int>("jingdong.seller.promotion.v2.count", request, "promotion_count");
     }
 
     // 执行 <c>jingdong.seller.promotion.v2.get</c>。
     public async JdResult<JosPromotion> PromotionV2GetAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.seller.promotion.v2.get"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.seller.promotion.v2.get"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<JosPromotion>.Unwrap(raw, "jos_promotion");
+        return await this.client.ExecuteResultAsync<JosPromotion>("jingdong.seller.promotion.v2.get", request, "jos_promotion");
     }
 
     public async JdResult<JosPromotion> PromotionV2GetAsync(string ip, string port, long promoId, int promoType) {
@@ -175,34 +131,22 @@ public class JdSellerApi {
 
     // 执行 <c>jingdong.seller.promotion.v2.list</c>。
     public async JdResult<List<string>> PromotionV2ListAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.seller.promotion.v2.list"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.seller.promotion.v2.list"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<List<string>>.Unwrap(raw, "promotion_list");
+        return await this.client.ExecuteResultAsync<List<string>>("jingdong.seller.promotion.v2.list", request, "promotion_list");
     }
 
     // 执行 <c>jingdong.seller.promotion.v2.sku.list</c>。
     public async JdResult<List<string>> PromotionV2SkuListAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.seller.promotion.v2.sku.list"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.seller.promotion.v2.sku.list"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<List<string>>.Unwrap(raw, "promotion_sku_list");
+        return await this.client.ExecuteResultAsync<List<string>>("jingdong.seller.promotion.v2.sku.list", request, "promotion_sku_list");
     }
 
     // 执行 <c>jingdong.seller.promotion.v2.unit.full.create</c>。
     public async JdResult<long> PromotionV2UnitFullCreateAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.seller.promotion.v2.unit.full.create"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.seller.promotion.v2.unit.full.create"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<long>.Unwrap(raw, "promo_id");
+        return await this.client.ExecuteResultAsync<long>("jingdong.seller.promotion.v2.unit.full.create", request, "promo_id");
     }
 
     // 执行 <c>jingdong.seller.vender.info.get</c>。
     public async JdResult<VenderInfoResult> VenderInfoGetAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.seller.vender.info.get"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.seller.vender.info.get"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<VenderInfoResult>.Unwrap(raw, "vender_info_result");
+        return await this.client.ExecuteResultAsync<VenderInfoResult>("jingdong.seller.vender.info.get", request, "vender_info_result");
     }
 
     public async JdResult<VenderInfoResult> VenderInfoGetAsync(string extJsonParam) {

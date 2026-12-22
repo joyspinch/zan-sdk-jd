@@ -1,0 +1,10 @@
+verify_ok=true
+verify_bad=false
+shared_pool=true
+cow_detached=true
+order_id=9876543210123
+is_paid=true
+tags=2:vip,flash
+raw_injected=true
+page_unwrap=3/4294967296/raw=true
+area_bind=Beijing/raw=true

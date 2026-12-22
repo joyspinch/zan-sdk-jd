@@ -15,10 +15,7 @@ public class JdStockApi {
 
     // 执行 <c>jingdong.stock.read.findSkuStock</c>。
     public async JdResult<List<string>> ReadFindSkuStockAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.stock.read.findSkuStock"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.stock.read.findSkuStock"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<List<string>>.Unwrap(raw, "skuStocks");
+        return await this.client.ExecuteResultAsync<List<string>>("jingdong.stock.read.findSkuStock", request, "skuStocks");
     }
 
     public async JdResult<List<string>> ReadFindSkuStockAsync(long skuId, string field) {
@@ -30,10 +27,7 @@ public class JdStockApi {
 
     // 执行 <c>jingdong.stock.write.updateSkuStock</c>。
     public async JdResult<bool> WriteUpdateSkuStockAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.stock.write.updateSkuStock"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.stock.write.updateSkuStock"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<bool>.Unwrap(raw, "success");
+        return await this.client.ExecuteResultAsync<bool>("jingdong.stock.write.updateSkuStock", request, "success");
     }
 
     public async JdResult<bool> WriteUpdateSkuStockAsync(long skuId, long stockNum, long storeId) {

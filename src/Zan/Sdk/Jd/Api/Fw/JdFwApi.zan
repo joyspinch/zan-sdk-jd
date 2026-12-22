@@ -15,10 +15,7 @@ public class JdFwApi {
 
     // 执行 <c>jingdong.fw.market.paymentout</c>。
     public async JdResult<JmServiceResult> MarketPaymentoutAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.fw.market.paymentout"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.fw.market.paymentout"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<JmServiceResult>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<JmServiceResult>("jingdong.fw.market.paymentout", request, "returnType");
     }
 
 }

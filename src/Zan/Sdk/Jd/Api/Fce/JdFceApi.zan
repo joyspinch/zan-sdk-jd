@@ -15,10 +15,7 @@ public class JdFceApi {
 
     // 执行 <c>jingdong.fce.alpha.getVenderCarrier</c>。
     public async JdResult<StandardGenericResponse> AlphaGetVenderCarrierAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.fce.alpha.getVenderCarrier"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.fce.alpha.getVenderCarrier"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<StandardGenericResponse>.Unwrap(raw, "StandardGenericResponse");
+        return await this.client.ExecuteResultAsync<StandardGenericResponse>("jingdong.fce.alpha.getVenderCarrier", request, "StandardGenericResponse");
     }
 
     public async JdResult<StandardGenericResponse> AlphaGetVenderCarrierAsync() {

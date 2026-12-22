@@ -15,10 +15,7 @@ public class JdVenderApi {
 
     // 执行 <c>jingdong.vender.auth.findUser</c>。
     public async JdResult<AuthLoginResult> AuthFindUserAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.vender.auth.findUser"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.vender.auth.findUser"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<AuthLoginResult>.Unwrap(raw, "result");
+        return await this.client.ExecuteResultAsync<AuthLoginResult>("jingdong.vender.auth.findUser", request, "result");
     }
 
     public async JdResult<AuthLoginResult> AuthFindUserAsync(string pin, string openIdSeller, string xidSeller) {
@@ -31,10 +28,7 @@ public class JdVenderApi {
 
     // 执行 <c>jingdong.vender.category.getFullValidCategoryResultByVenderId</c>。
     public async JdResult<CategoryResult> CategoryGetFullValidCategoryResultByVenderIdAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.vender.category.getFullValidCategoryResultByVenderId"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.vender.category.getFullValidCategoryResultByVenderId"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<CategoryResult>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<CategoryResult>("jingdong.vender.category.getFullValidCategoryResultByVenderId", request, "returnType");
     }
 
     public async JdResult<CategoryResult> CategoryGetFullValidCategoryResultByVenderIdAsync() {
@@ -43,10 +37,7 @@ public class JdVenderApi {
 
     // 执行 <c>jingdong.vender.category.getValidCategoryResultByVenderId</c>。
     public async JdResult<CategoryResult> CategoryGetValidCategoryResultByVenderIdAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.vender.category.getValidCategoryResultByVenderId"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.vender.category.getValidCategoryResultByVenderId"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<CategoryResult>.Unwrap(raw, "getvalidcategoryresultbyvenderid_result");
+        return await this.client.ExecuteResultAsync<CategoryResult>("jingdong.vender.category.getValidCategoryResultByVenderId", request, "getvalidcategoryresultbyvenderid_result");
     }
 
     public async JdResult<CategoryResult> CategoryGetValidCategoryResultByVenderIdAsync() {
@@ -55,10 +46,7 @@ public class JdVenderApi {
 
     // 执行 <c>jingdong.vender.info.queryByPin</c>。
     public async JdResult<VenderInfoResult> InfoQueryByPinAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.vender.info.queryByPin"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.vender.info.queryByPin"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<VenderInfoResult>.Unwrap(raw, "vender_info_result");
+        return await this.client.ExecuteResultAsync<VenderInfoResult>("jingdong.vender.info.queryByPin", request, "vender_info_result");
     }
 
     public async JdResult<VenderInfoResult> InfoQueryByPinAsync(string extJsonParam) {
@@ -69,10 +57,7 @@ public class JdVenderApi {
 
     // 执行 <c>jingdong.vender.shipaddress.query</c>。
     public async JdResult<ShipAddressResult> ShipaddressQueryAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.vender.shipaddress.query"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.vender.shipaddress.query"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<ShipAddressResult>.Unwrap(raw, "returnAddressResult");
+        return await this.client.ExecuteResultAsync<ShipAddressResult>("jingdong.vender.shipaddress.query", request, "returnAddressResult");
     }
 
     public async JdResult<ShipAddressResult> ShipaddressQueryAsync() {
@@ -81,10 +66,7 @@ public class JdVenderApi {
 
     // 执行 <c>jingdong.vender.shop.query</c>。
     public async JdResult<ShopJosResult> ShopQueryAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.vender.shop.query"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.vender.shop.query"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<ShopJosResult>.Unwrap(raw, "shop_jos_result");
+        return await this.client.ExecuteResultAsync<ShopJosResult>("jingdong.vender.shop.query", request, "shop_jos_result");
     }
 
     public async JdResult<ShopJosResult> ShopQueryAsync() {
@@ -93,10 +75,7 @@ public class JdVenderApi {
 
     // 执行 <c>jingdong.vender.shopcategory.getShopCategorysByVenderId</c>。
     public async JdResult<CategoryResult> ShopcategoryGetShopCategorysByVenderIdAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.vender.shopcategory.getShopCategorysByVenderId"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.vender.shopcategory.getShopCategorysByVenderId"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<CategoryResult>.Unwrap(raw, "getshopcategorysbyvenderid_result");
+        return await this.client.ExecuteResultAsync<CategoryResult>("jingdong.vender.shopcategory.getShopCategorysByVenderId", request, "getshopcategorysbyvenderid_result");
     }
 
     public async JdResult<CategoryResult> ShopcategoryGetShopCategorysByVenderIdAsync() {
@@ -105,10 +84,7 @@ public class JdVenderApi {
 
     // 执行 <c>jingdong.vender.vbinfo.getBasicVenderInfoByVenderId</c>。
     public async JdResult<VenderBasicResult> VbinfoGetBasicVenderInfoByVenderIdAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.vender.vbinfo.getBasicVenderInfoByVenderId"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.vender.vbinfo.getBasicVenderInfoByVenderId"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<VenderBasicResult>.Unwrap(raw, "getbasicvenderinfobyvenderid_result");
+        return await this.client.ExecuteResultAsync<VenderBasicResult>("jingdong.vender.vbinfo.getBasicVenderInfoByVenderId", request, "getbasicvenderinfobyvenderid_result");
     }
 
     public async JdResult<VenderBasicResult> VbinfoGetBasicVenderInfoByVenderIdAsync(string colNames, string source) {

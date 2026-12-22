@@ -1,18 +1,36 @@
 using System;
 using Zan.Json;
+using Zan.Sdk.Core;
 
 namespace Zan.Sdk.Jd;
 
-// 京东网关响应（已剥除外层 *_responce 信封；网关/业务错误直接抛 JdException）。
+// 京东网关响应（剥除外层 *_responce 信封；保留惰性 Tape 节点 Value，按需生成 Data JSON 串，避免二次序列化）。
 public class JdResponse {
-    public string Data;
+    private string dataCache;
     public string Raw;
     public JsonValue Value;
 
     public JdResponse(string data, string raw, JsonValue v) {
-        this.Data = data;
+        this.dataCache = data;
         this.Raw = raw;
         this.Value = v;
+    }
+
+    public string Data {
+        get {
+            if (this.dataCache == null) {
+                this.dataCache = this.Value != null ? this.Value.ToJson() : "";
+            }
+            return this.dataCache;
+        }
+        set {
+            this.dataCache = value;
+        }
+    }
+
+    // 零二次序列化直接绑定多字段响应模型并自动回填 Raw 诊断报文。
+    public T Bind<T>() {
+        return SdkEnvelope.BindObjectWithRaw<T, string>(this.Value, this.Raw);
     }
 
     public static JdResponse Parse(string body) {
@@ -38,7 +56,6 @@ public class JdResponse {
             throw new JdException("client.badResponse", "响应信封为空", body);
         }
 
-        // 信封只有一个键（形如 jingdong_xxx_responce）。
         JsonValue data = root.ValAt(0);
         if (data == null || !data.IsObject()) {
             throw new JdException("client.badResponse", "响应信封内不是对象", body);
@@ -51,6 +68,6 @@ public class JdResponse {
             throw new JdException(bizCode, bizMsg, body);
         }
 
-        return new JdResponse(data.ToJson(), body, data);
+        return new JdResponse(null, body, data);
     }
 }

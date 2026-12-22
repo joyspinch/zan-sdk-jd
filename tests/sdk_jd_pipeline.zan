@@ -1,0 +1,59 @@
+using System;
+using System.Collections.Generic;
+using Zan.Sdk.Jd;
+using Zan.Sdk.Jd.Api.Area;
+using Zan.Sdk.Jd.Models;
+
+namespace JdPipelineTest;
+
+class LenientJdOrder {
+    public long OrderId;
+    public bool IsPaid;
+    public List<string> TagList;
+    public string Raw;
+}
+
+class Program {
+    static void Main() {
+        // 1. JdSign.Verify 常量时间验签
+        Dictionary<string, string> p = new Dictionary<string, string>();
+        p.Add("method", "jingdong.area.province.get");
+        p.Add("app_key", "jd_app");
+        p.Add("v", "2.0");
+        string sig = JdSign.Compute(p, "jd_sec");
+        p.Add("sign", sig);
+        Console.WriteLine("verify_ok=" + Convert.ToString(JdSign.Verify(p, "jd_sec")));
+        Console.WriteLine("verify_bad=" + Convert.ToString(JdSign.Verify(p, "wrong_sec")));
+
+        // 2. WithAccessToken 多租户共享连接池与写时分离
+        JdClient root = new JdClient("jd_app", "jd_sec");
+        JdClient tenantA = root.WithAccessToken("tok_a");
+        JdClient tenantB = root.WithAccessToken("tok_b");
+        Console.WriteLine("shared_pool=" + Convert.ToString(root.ConnectionPool == tenantA.ConnectionPool && root.ConnectionPool == tenantB.ConnectionPool));
+        tenantB.Timeout(12000);
+        Console.WriteLine("cow_detached=" + Convert.ToString(root.ConnectionPool == tenantA.ConnectionPool && root.ConnectionPool != tenantB.ConnectionPool));
+        tenantB.Dispose();
+        tenantA.Dispose();
+        root.Dispose();
+
+        // 3. JdResponse.Bind<T> 零二次序列化直接绑定 + snake_case/标量宽容映射 + 字符串内嵌 JSON 解包 + Raw 注入
+        string body = "{\"jingdong_order_get_responce\":{\"code\":\"0\",\"order_id\":\"9876543210123\",\"is_paid\":\"1\",\"tag_list\":\"[\\\"vip\\\",\\\"flash\\\"]\"}}";
+        JdResponse resp = JdResponse.Parse(body);
+        LenientJdOrder ord = resp.Bind<LenientJdOrder>();
+        Console.WriteLine("order_id=" + Convert.ToString(ord.OrderId));
+        Console.WriteLine("is_paid=" + Convert.ToString(ord.IsPaid));
+        Console.WriteLine("tags=" + Convert.ToString(ord.TagList.Count) + ":" + ord.TagList[0] + "," + ord.TagList[1]);
+        Console.WriteLine("raw_injected=" + Convert.ToString(ord.Raw == body));
+
+        // 4. JdResult<T>.Unwrap 零重序列化提取单字段列表
+        string pageBody = "{\"jingdong_ware_read_searchWare4Valid_responce\":{\"page\":{\"data\":[\"w1\",\"w2\"],\"pageNo\":\"3\",\"pageSize\":20,\"totalItem\":4294967296}}}";
+        JdResponse pageResp = JdResponse.Parse(pageBody);
+        JdResult<Page> pageRes = JdResult<Page>.Unwrap(pageResp, "page");
+        Console.WriteLine("page_unwrap=" + Convert.ToString(pageRes.Data.pageNo) + "/" + Convert.ToString(pageRes.Data.totalItem) + "/raw=" + Convert.ToString(pageRes.Raw == pageBody));
+
+        // 5. 生成的 AreaProvinceGetResponse 同样走零二次序列化 Bind<T>
+        string areaBody = "{\"jingdong_area_province_get_responce\":{\"province_areas\":[{\"id\":1,\"name\":\"Beijing\",\"cod\":true}],\"success\":true}}";
+        AreaProvinceGetResponse areaRes = JdResponse.Parse(areaBody).Bind<AreaProvinceGetResponse>();
+        Console.WriteLine("area_bind=" + areaRes.province_areas[0].name + "/raw=" + Convert.ToString(areaRes.Raw.Length > 0));
+    }
+}

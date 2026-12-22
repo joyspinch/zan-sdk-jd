@@ -15,10 +15,7 @@ public class JdMarketApi {
 
     // 执行 <c>jingdong.market.bdp.cart.getPinsBySkuId</c>。
     public async JdResult<List<string>> BdpCartGetPinsBySkuIdAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.market.bdp.cart.getPinsBySkuId"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.market.bdp.cart.getPinsBySkuId"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<List<string>>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<List<string>>("jingdong.market.bdp.cart.getPinsBySkuId", request, "returnType");
     }
 
     public async JdResult<List<string>> BdpCartGetPinsBySkuIdAsync(long skuId, string days) {
@@ -30,10 +27,7 @@ public class JdMarketApi {
 
     // 执行 <c>jingdong.market.charge.list.get</c>。
     public async JdResult<PublicResult> ChargeListGetAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.market.charge.list.get"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.market.charge.list.get"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<PublicResult>.Unwrap(raw, "PublicResult");
+        return await this.client.ExecuteResultAsync<PublicResult>("jingdong.market.charge.list.get", request, "PublicResult");
     }
 
     public async JdResult<PublicResult> ChargeListGetAsync(string serviceCode, long serviceId) {
@@ -45,10 +39,7 @@ public class JdMarketApi {
 
     // 执行 <c>jingdong.market.dbp.cart.CartDataReadService.getCarSkuCount</c>。
     public async JdResult<long> DbpCartCartDataReadServiceGetCarSkuCountAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.market.dbp.cart.CartDataReadService.getCarSkuCount"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.market.dbp.cart.CartDataReadService.getCarSkuCount"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<long>.Unwrap(raw, "skuCount");
+        return await this.client.ExecuteResultAsync<long>("jingdong.market.dbp.cart.CartDataReadService.getCarSkuCount", request, "skuCount");
     }
 
     public async JdResult<long> DbpCartCartDataReadServiceGetCarSkuCountAsync() {
@@ -57,10 +48,7 @@ public class JdMarketApi {
 
     // 执行 <c>jingdong.market.service.get</c>。
     public async JdResult<ServiceResult> ServiceGetAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.market.service.get"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.market.service.get"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<ServiceResult>.Unwrap(raw, "service_result");
+        return await this.client.ExecuteResultAsync<ServiceResult>("jingdong.market.service.get", request, "service_result");
     }
 
     public async JdResult<ServiceResult> ServiceGetAsync(string serviceCode, long id) {
@@ -72,10 +60,7 @@ public class JdMarketApi {
 
     // 执行 <c>jingdong.market.service.list.get</c>。
     public async JdResult<ServicesResult> ServiceListGetAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.market.service.list.get"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.market.service.list.get"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<ServicesResult>.Unwrap(raw, "services_result");
+        return await this.client.ExecuteResultAsync<ServicesResult>("jingdong.market.service.list.get", request, "services_result");
     }
 
 }

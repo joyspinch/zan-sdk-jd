@@ -15,10 +15,7 @@ public class JdPriceApi {
 
     // 执行 <c>jingdong.price.write.updateSkuJdPrice</c>。
     public async JdResult<bool> WriteUpdateSkuJdPriceAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.price.write.updateSkuJdPrice"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.price.write.updateSkuJdPrice"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<bool>.Unwrap(raw, "success");
+        return await this.client.ExecuteResultAsync<bool>("jingdong.price.write.updateSkuJdPrice", request, "success");
     }
 
     public async JdResult<bool> WriteUpdateSkuJdPriceAsync(string jdPrice, long skuId) {
@@ -30,10 +27,7 @@ public class JdPriceApi {
 
     // 执行 <c>jingdong.price.write.updateWareMarketPrice</c>。
     public async JdResult<bool> WriteUpdateWareMarketPriceAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.price.write.updateWareMarketPrice"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.price.write.updateWareMarketPrice"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<bool>.Unwrap(raw, "success");
+        return await this.client.ExecuteResultAsync<bool>("jingdong.price.write.updateWareMarketPrice", request, "success");
     }
 
     public async JdResult<bool> WriteUpdateWareMarketPriceAsync(long wareId, string marketPrice) {

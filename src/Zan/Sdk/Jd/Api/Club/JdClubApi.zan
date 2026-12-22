@@ -15,12 +15,7 @@ public class JdClubApi {
 
     // 执行 <c>jingdong.club.pop.commentreply.save</c>。
     public async ClubPopCommentreplySaveResponse PopCommentreplySaveAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.club.pop.commentreply.save"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.club.pop.commentreply.save"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        ClubPopCommentreplySaveResponse result = Json.Deserialize<ClubPopCommentreplySaveResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return await this.client.ExecuteModelAsync<ClubPopCommentreplySaveResponse>("jingdong.club.pop.commentreply.save", request);
     }
 
     public async ClubPopCommentreplySaveResponse PopCommentreplySaveAsync(string commentId, string content, string replyId) {

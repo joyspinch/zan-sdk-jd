@@ -15,10 +15,7 @@ public class JdMfaApi {
 
     // 执行 <c>jingdong.mfa.inner.eliminateRisk</c>。
     public async JdResult<SafeCResult> InnerEliminateRiskAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.mfa.inner.eliminateRisk"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.mfa.inner.eliminateRisk"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<SafeCResult>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<SafeCResult>("jingdong.mfa.inner.eliminateRisk", request, "returnType");
     }
 
     public async JdResult<SafeCResult> InnerEliminateRiskAsync(string rKey, int validateType) {
@@ -30,10 +27,7 @@ public class JdMfaApi {
 
     // 执行 <c>jingdong.mfa.inner.sendCodeToMobile</c>。
     public async JdResult<SafeCResult> InnerSendCodeToMobileAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.mfa.inner.sendCodeToMobile"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.mfa.inner.sendCodeToMobile"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<SafeCResult>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<SafeCResult>("jingdong.mfa.inner.sendCodeToMobile", request, "returnType");
     }
 
     public async JdResult<SafeCResult> InnerSendCodeToMobileAsync(string rKey, int validateType) {
@@ -45,18 +39,12 @@ public class JdMfaApi {
 
     // 执行 <c>jingdong.mfa.inner.userUnifiedAuthentication</c>。
     public async JdResult<SafeCResult> InnerUserUnifiedAuthenticationAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.mfa.inner.userUnifiedAuthentication"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.mfa.inner.userUnifiedAuthentication"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<SafeCResult>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<SafeCResult>("jingdong.mfa.inner.userUnifiedAuthentication", request, "returnType");
     }
 
     // 执行 <c>jingdong.mfa.inner.validateMsgCode</c>。
     public async JdResult<SafeCResult> InnerValidateMsgCodeAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.mfa.inner.validateMsgCode"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.mfa.inner.validateMsgCode"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<SafeCResult>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<SafeCResult>("jingdong.mfa.inner.validateMsgCode", request, "returnType");
     }
 
     public async JdResult<SafeCResult> InnerValidateMsgCodeAsync(string msgCode, string rKey, int validateType) {
@@ -69,10 +57,7 @@ public class JdMfaApi {
 
     // 执行 <c>jingdong.mfa.userUnifiedAuthentication</c>。
     public async JdResult<SafeCResult> UserUnifiedAuthenticationAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.mfa.userUnifiedAuthentication"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.mfa.userUnifiedAuthentication"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<SafeCResult>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<SafeCResult>("jingdong.mfa.userUnifiedAuthentication", request, "returnType");
     }
 
 }

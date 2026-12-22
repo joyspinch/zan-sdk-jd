@@ -15,10 +15,7 @@ public class JdArealimitApi {
 
     // 执行 <c>jingdong.arealimit.read.findAreaLimitsByWareId</c>。
     public async JdResult<List<string>> ReadFindAreaLimitsByWareIdAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.arealimit.read.findAreaLimitsByWareId"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.arealimit.read.findAreaLimitsByWareId"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<List<string>>.Unwrap(raw, "wareAreaLimitList");
+        return await this.client.ExecuteResultAsync<List<string>>("jingdong.arealimit.read.findAreaLimitsByWareId", request, "wareAreaLimitList");
     }
 
     public async JdResult<List<string>> ReadFindAreaLimitsByWareIdAsync(long wareId, string field) {

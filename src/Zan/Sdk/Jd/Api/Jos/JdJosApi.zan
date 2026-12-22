@@ -15,10 +15,7 @@ public class JdJosApi {
 
     // 执行 <c>jingdong.jos.isv.token.encryption</c>。
     public async JdResult<Result> IsvTokenEncryptionAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.jos.isv.token.encryption"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.jos.isv.token.encryption"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<Result>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<Result>("jingdong.jos.isv.token.encryption", request, "returnType");
     }
 
     public async JdResult<Result> IsvTokenEncryptionAsync(string tokenStr) {
@@ -29,10 +26,7 @@ public class JdJosApi {
 
     // 执行 <c>jingdong.jos.master.key.get</c>。
     public async JdResult<KeyResponse> MasterKeyGetAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.jos.master.key.get"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.jos.master.key.get"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<KeyResponse>.Unwrap(raw, "response");
+        return await this.client.ExecuteResultAsync<KeyResponse>("jingdong.jos.master.key.get", request, "response");
     }
 
     public async JdResult<KeyResponse> MasterKeyGetAsync(string sig, int sdkVer, long ts, string tid) {
@@ -46,10 +40,7 @@ public class JdJosApi {
 
     // 执行 <c>jingdong.jos.oauth.rpc.xid.pin2Xid</c>。
     public async JdResult<Result> OauthRpcXidPin2XidAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.jos.oauth.rpc.xid.pin2Xid"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.jos.oauth.rpc.xid.pin2Xid"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<Result>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<Result>("jingdong.jos.oauth.rpc.xid.pin2Xid", request, "returnType");
     }
 
     public async JdResult<Result> OauthRpcXidPin2XidAsync(string userPin, string appKey) {
@@ -61,10 +52,7 @@ public class JdJosApi {
 
     // 执行 <c>jingdong.jos.order.oaid.waiting</c>。
     public async JdResult<Result> OrderOaidWaitingAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.jos.order.oaid.waiting"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.jos.order.oaid.waiting"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<Result>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<Result>("jingdong.jos.order.oaid.waiting", request, "returnType");
     }
 
     public async JdResult<Result> OrderOaidWaitingAsync(string orderType, bool isTelephoneCalculate, string orderId) {
@@ -77,18 +65,12 @@ public class JdJosApi {
 
     // 执行 <c>jingdong.jos.secret.api.report.get</c>。
     public async JdResult<ResponseVO> SecretApiReportGetAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.jos.secret.api.report.get"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.jos.secret.api.report.get"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<ResponseVO>.Unwrap(raw, "response");
+        return await this.client.ExecuteResultAsync<ResponseVO>("jingdong.jos.secret.api.report.get", request, "response");
     }
 
     // 执行 <c>jingdong.jos.voucher.info.get</c>。
     public async JdResult<ResponseVO> VoucherInfoGetAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.jos.voucher.info.get"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.jos.voucher.info.get"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<ResponseVO>.Unwrap(raw, "response");
+        return await this.client.ExecuteResultAsync<ResponseVO>("jingdong.jos.voucher.info.get", request, "response");
     }
 
     public async JdResult<ResponseVO> VoucherInfoGetAsync(string accessToken, long customerUserId) {

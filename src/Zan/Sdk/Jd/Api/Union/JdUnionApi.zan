@@ -15,10 +15,7 @@ public class JdUnionApi {
 
     // 执行 <c>jingdong.union.pop.open.api.detail.orders.v1</c>。
     public async JdResult<OpenApiRes> PopOpenApiDetailOrdersV1Async(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.union.pop.open.api.detail.orders.v1"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.union.pop.open.api.detail.orders.v1"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<OpenApiRes>.Unwrap(raw, "data");
+        return await this.client.ExecuteResultAsync<OpenApiRes>("jingdong.union.pop.open.api.detail.orders.v1", request, "data");
     }
 
     public async JdResult<OpenApiRes> PopOpenApiDetailOrdersV1Async(string josRemoteIp, string accessPin, string authType, string queryJsonString) {

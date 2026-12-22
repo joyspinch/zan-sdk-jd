@@ -15,12 +15,7 @@ public class JdSearchApi {
 
     // 执行 <c>jingdong.search.ware</c>。
     public async SearchWareResponse WareAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.search.ware"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.search.ware"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        SearchWareResponse result = Json.Deserialize<SearchWareResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return await this.client.ExecuteModelAsync<SearchWareResponse>("jingdong.search.ware", request);
     }
 
 }

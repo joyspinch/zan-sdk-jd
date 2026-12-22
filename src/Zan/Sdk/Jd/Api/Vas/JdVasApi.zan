@@ -15,12 +15,7 @@ public class JdVasApi {
 
     // 执行 <c>jingdong.vas.subscribe.getByCode</c>。
     public async VasSubscribeGetResponse SubscribeGetByCodeAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.vas.subscribe.getByCode"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.vas.subscribe.getByCode"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        VasSubscribeGetResponse result = Json.Deserialize<VasSubscribeGetResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return await this.client.ExecuteModelAsync<VasSubscribeGetResponse>("jingdong.vas.subscribe.getByCode", request);
     }
 
     public async VasSubscribeGetResponse SubscribeGetByCodeAsync(string itemCode) {
@@ -31,12 +26,7 @@ public class JdVasApi {
 
     // 执行 <c>jingdong.vas.subscribe.get</c>。
     public async VasSubscribeGetResponse SubscribeGetAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.vas.subscribe.get"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.vas.subscribe.get"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        VasSubscribeGetResponse result = Json.Deserialize<VasSubscribeGetResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return await this.client.ExecuteModelAsync<VasSubscribeGetResponse>("jingdong.vas.subscribe.get", request);
     }
 
     public async VasSubscribeGetResponse SubscribeGetAsync(string userName, string itemCode, string openIdBuyer, string xidBuyer) {

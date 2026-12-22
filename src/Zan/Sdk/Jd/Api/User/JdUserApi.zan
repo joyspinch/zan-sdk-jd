@@ -15,10 +15,7 @@ public class JdUserApi {
 
     // 执行 <c>jingdong.user.getUserInfoByOpenId</c>。
     public async JdResult<Result> GetUserInfoByOpenIdAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.user.getUserInfoByOpenId"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.user.getUserInfoByOpenId"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<Result>.Unwrap(raw, "getuserinfobyappidandopenid_result");
+        return await this.client.ExecuteResultAsync<Result>("jingdong.user.getUserInfoByOpenId", request, "getuserinfobyappidandopenid_result");
     }
 
     public async JdResult<Result> GetUserInfoByOpenIdAsync(string openId) {

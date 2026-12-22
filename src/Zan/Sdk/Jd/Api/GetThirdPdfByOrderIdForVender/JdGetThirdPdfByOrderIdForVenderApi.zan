@@ -15,10 +15,7 @@ public class JdGetThirdPdfByOrderIdForVenderApi {
 
     // 执行 <c>jingdong.getThirdPdfByOrderIdForVender</c>。
     public async JdResult<PoPdfDto> Async(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.getThirdPdfByOrderIdForVender"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.getThirdPdfByOrderIdForVender"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<PoPdfDto>.Unwrap(raw, "poPdfDto");
+        return await this.client.ExecuteResultAsync<PoPdfDto>("jingdong.getThirdPdfByOrderIdForVender", request, "poPdfDto");
     }
 
     public async JdResult<PoPdfDto> Async(long orderId) {

@@ -15,10 +15,7 @@ public class JdMediaApi {
 
     // 执行 <c>jingdong.media.getMaterialBySkuIds</c>。
     public async JdResult<List<string>> GetMaterialBySkuIdsAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.media.getMaterialBySkuIds"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.media.getMaterialBySkuIds"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<List<string>>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<List<string>>("jingdong.media.getMaterialBySkuIds", request, "returnType");
     }
 
     public async JdResult<List<string>> GetMaterialBySkuIdsAsync(long venderId, int callEnd, string skuId, string videoType) {

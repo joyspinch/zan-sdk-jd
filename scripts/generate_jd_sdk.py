@@ -347,14 +347,22 @@ def main():
             if method in seen_methods:
                 raise ValueError("duplicate generated method %s.%s" % (api_class, method))
             seen_methods.add(method)
+            resp_meta = responses.get(resp_cls)
+            rfields_meta = emit_fields(resp_meta[1], known) if resp_meta else []
             api_lines.append("    /// <summary>Executes <c>%s</c>.</summary>" % api)
-            api_lines.append("    public async %s %s(%s request) {" % (resp_cls, method, cls))
-            api_lines.append("        JdResponse raw = await this.client.ExecuteAsync(request.Raw());")
-            api_lines.append("        %s result = Json.Deserialize<%s>(raw.Data);" %
-                             (resp_cls, resp_cls))
-            api_lines.append("        result.Raw = raw.Raw;")
-            api_lines.append("        return result;")
-            api_lines.append("    }")
+            if len(rfields_meta) == 1:
+                parts_decl = rfields_meta[0].strip().rstrip(";").split()
+                field_type = parts_decl[1]
+                field_name = parts_decl[2]
+                api_lines.append("    public async JdResult<%s> %s(JdRequest request) {" % (field_type, method))
+                api_lines.append('        return await this.client.ExecuteResultAsync<%s>("%s", request, "%s");' %
+                                 (field_type, api, field_name))
+                api_lines.append("    }")
+            else:
+                api_lines.append("    public async %s %s(JdRequest request) {" % (resp_cls, method))
+                api_lines.append('        return await this.client.ExecuteModelAsync<%s>("%s", request);' %
+                                 (resp_cls, api))
+                api_lines.append("    }")
             api_lines.append("")
         api_lines.append("}")
         with open(os.path.join(mdir, api_class + ".zan"), "w",

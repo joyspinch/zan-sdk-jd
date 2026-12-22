@@ -1,81 +1,65 @@
 using System;
+using System.Collections.Generic;
 using Zan.Json;
-using System.Text;
-using Zan.Net.Http;
-using Zan.Net.Http.Client;
 using Zan.Net.External;
 using Zan.Sdk.Core;
 using Zan.Sdk.Core.Http;
 
 namespace Zan.Sdk.Jd;
 
-// 京东开放平台（JOS）客户端（支持 WithAccessToken 多租户派生、连接池复用与限流退避重试）。
+// 京东开放平台（JOS）客户端：构建在 Zan.Sdk.Core.Http.SdkTransport 统一管道之上，
+// 原生具备多租户共享热连接池（写时分离）、网关限流退避重试、access_token 过期单次自动刷新重放与请求级耗时追踪能力。
 public class JdClient : IDisposable {
-    static string PARAM_JSON = "360buy_param_json";
-    static string PARAM_METHOD = "method";
-    static string PARAM_APP_KEY = "app_key";
-    static string PARAM_VERSION = "v";
-    static string PARAM_TIMESTAMP = "timestamp";
-    static string PARAM_TOKEN = "access_token";
-    static string PARAM_SIGN = "sign";
+    private static const string PARAM_JSON = "360buy_param_json";
+    private static const string PARAM_METHOD = "method";
+    private static const string PARAM_APP_KEY = "app_key";
+    private static const string PARAM_VERSION = "v";
+    private static const string PARAM_TIMESTAMP = "timestamp";
+    private static const string PARAM_TOKEN = "access_token";
+    private static const string PARAM_SIGN = "sign";
+    private static const string FormContentType = "application/x-www-form-urlencoded";
 
-    string appKey;
-    string appSecret;
-    string accessToken;
-
-    string host;
-    int port;
-    string path;
-    bool useTls;
-
-    int timeoutMs;
-    bool timeoutCustomized;
-    int maxRetries;
-    int tzOffsetMinutes;
-    ExternalCallPolicy callPolicy;
-    SdkHttpPool httpPool;
+    private string appKey;
+    private string appSecret;
+    private string accessToken;
+    private string path;
+    private int tzOffsetMinutes;
+    private SdkTransport transport;
 
     public JdClient(string appKey, string appSecret) {
         this.appKey = appKey;
         this.appSecret = appSecret;
         this.accessToken = "";
-        this.host = "api.jd.com";
-        this.port = 443;
         this.path = "/routerjson";
-        this.useTls = true;
-        this.timeoutMs = 30000;
-        this.timeoutCustomized = false;
-        this.maxRetries = 3;
         this.tzOffsetMinutes = 480;
-        this.callPolicy = null;
-        this.httpPool = new SdkHttpPool();
+        this.transport = new SdkTransport("api.jd.com", 443, true, 30000, 3, 500);
+    }
+
+    private JdClient(string appKey, string appSecret, string accessToken, string path, int tzOffsetMinutes, SdkTransport forked) {
+        this.appKey = appKey;
+        this.appSecret = appSecret;
+        this.accessToken = accessToken != null ? accessToken : "";
+        this.path = path;
+        this.tzOffsetMinutes = tzOffsetMinutes;
+        this.transport = forked;
     }
 
     public void Dispose() {
-        this.httpPool.Dispose();
+        this.transport.Dispose();
     }
 
     public string AccessToken { get { return this.accessToken; } }
+
+    public SdkHttpPool ConnectionPool { get { return this.transport.Pool; } }
 
     public JdClient SetAccessToken(string token) {
         this.accessToken = token == null ? "" : token;
         return this;
     }
 
-    // 派生携带独立 access_token 的轻量会话（适合多店铺并发复用配置）。
+    // 派生携带独立 access_token 的多租户轻量会话（默认共享父级连接池复用 keep-alive 连接，修改网关/超时自动写时分离）。
     public JdClient WithAccessToken(string token) {
-        JdClient copy = new JdClient(this.appKey, this.appSecret);
-        copy.accessToken = token == null ? "" : token;
-        copy.host = this.host;
-        copy.port = this.port;
-        copy.path = this.path;
-        copy.useTls = this.useTls;
-        copy.timeoutMs = this.timeoutMs;
-        copy.timeoutCustomized = this.timeoutCustomized;
-        copy.maxRetries = this.maxRetries;
-        copy.tzOffsetMinutes = this.tzOffsetMinutes;
-        copy.callPolicy = this.callPolicy;
-        return copy;
+        return new JdClient(this.appKey, this.appSecret, token, this.path, this.tzOffsetMinutes, this.transport.ForkSession());
     }
 
     public JdClient Server(string host, int port, string path, bool useTls) {
@@ -91,15 +75,19 @@ public class JdClient : IDisposable {
         if (!useTls && !ExternalTargetPolicy.IsLoopback(host)) {
             throw new JdException("client.invalidGateway", "非环回地址必须使用 HTTPS 网关", "");
         }
-        this.host = host;
-        this.port = port;
         this.path = path;
-        this.useTls = useTls;
-        this.httpPool.Invalidate();
+        this.transport.SetEndpoint(host, port, useTls);
         return this;
     }
 
-    // 时间戳时区偏移（分钟），默认 480（+0800）。
+    public JdClient PlainHttpMode() {
+        if (!ExternalTargetPolicy.IsLoopback(this.transport.Host)) {
+            throw new JdException("client.invalidGateway", "非环回地址必须使用 HTTPS 网关", "");
+        }
+        this.transport.SetPlainHttp(true);
+        return this;
+    }
+
     public JdClient TimeZoneOffset(int minutes) {
         if (minutes < -1439 || minutes > 1439) {
             throw new JdException("client.paramError", "时区偏移超出 [-1439, 1439] 范围", "");
@@ -109,39 +97,65 @@ public class JdClient : IDisposable {
     }
 
     public JdClient Timeout(int ms) {
-        if (ms > 0) {
-            this.timeoutMs = ms;
-            this.timeoutCustomized = true;
-            this.httpPool.Invalidate();
-        }
+        this.transport.SetTimeout(ms);
         return this;
     }
 
-    // 网关限流（错误码 66）最大重试次数，默认 3；0 关闭重试。
     public JdClient MaxRetries(int n) {
-        if (n < 0) { n = 0; }
-        this.maxRetries = n;
+        this.transport.SetMaxRetries(n);
         return this;
     }
 
     public JdClient WithCallPolicy(ExternalCallPolicy policy) {
-        if (policy != null && (policy.MaxRedirects() != 0 || policy.RetryAttempts() != 0)) {
+        if (!SdkTransport.IsSignedCallPolicyValid(policy)) {
             throw new JdException("client.invalidPolicy", "京东请求需要关闭重定向和传输层自动重试", "");
         }
-        this.callPolicy = policy;
-        this.httpPool.Invalidate();
+        this.transport.SetCallPolicy(policy);
         return this;
     }
 
-    // 原始 JSON 参数兜底调用（未收录接口或自定义参数用）。
+    // 注册令牌过期（错误码 19 / 1001）单次自动刷新与重放插槽。
+    public JdClient WithTokenRefresher(SdkTokenRefresher refresher) {
+        this.transport.SetTokenRefresher(refresher);
+        return this;
+    }
+
+    // 注册请求级可观测性追踪钩子。
+    public JdClient WithTrace(SdkRequestTraceFn traceFn) {
+        this.transport.SetTrace(traceFn);
+        return this;
+    }
+
     public async JdResponse CallAsync(string apiName, JsonValue param) {
         JdRequest req = new JdRequest(apiName);
-        if (param != null && param.IsObject()) {
-            for (int i = 0; i < param.Count(); i = i + 1) {
-                req.SetValue(param.KeyAt(i), param.ValAt(i));
-            }
-        }
+        req.Params().CopyFromObject(param);
         return await this.ExecuteAsync(req);
+    }
+
+    // 统一强类型单字段解包执行入口（消除 45 个模块 Api 文件中的重复判空与 Unwrap 样板）。
+    public async JdResult<T> ExecuteResultAsync<T>(string defaultApiName, JdRequest request, string fieldKey) {
+        JdRequest req = JdClient.EnsureRequest(defaultApiName, request);
+        JdResponse raw = await this.ExecuteAsync(req);
+        return JdResult<T>.Unwrap(raw, fieldKey);
+    }
+
+    // 统一强类型多字段响应模型绑定入口（直接从惰性 Tape 槽位绑定并回填 Raw）。
+    public async T ExecuteModelAsync<T>(string defaultApiName, JdRequest request) {
+        JdRequest req = JdClient.EnsureRequest(defaultApiName, request);
+        JdResponse raw = await this.ExecuteAsync(req);
+        return raw.Bind<T>();
+    }
+
+    private static JdRequest EnsureRequest(string defaultApiName, JdRequest request) {
+        if (request == null) { return new JdRequest(defaultApiName); }
+        if (request.ApiName == null || request.ApiName.Length == 0) {
+            request.ApiName = defaultApiName;
+        }
+        return request;
+    }
+
+    private static bool IsTokenExpiredCode(string code) {
+        return code == "19" || code == "1001";
     }
 
     public async JdResponse ExecuteAsync(JdRequest request) {
@@ -154,27 +168,26 @@ public class JdClient : IDisposable {
         if (this.appKey == null || this.appKey.Length == 0 || this.appSecret == null || this.appSecret.Length == 0) {
             throw new JdException("client.paramError", "appKey / appSecret 不能为空", "");
         }
+        if (!SdkTransport.IsSignedCallPolicyValid(this.transport.CallPolicy)) {
+            throw new JdException("client.invalidPolicy", "京东请求需要关闭重定向和传输层自动重试", "");
+        }
 
         int attempt = 0;
+        bool tokenRefreshed = false;
         while (true) {
-            // 每次尝试重算 timestamp 与 sign，避免跨退避窗口签名过期。
             string body = this.BuildBody(request);
+            int statusCode = 0;
             string raw = "";
-            int statusCode = 200;
-            try {
-                using (SdkHttpLease lease = this.AcquireHttpLease()) {
-                    HttpClient http = lease.Client;
-                    http.SetHeader("Content-Type", "application/x-www-form-urlencoded");
-                    using (HttpResponse httpResp = await http.SendAsync("POST", this.path, body)) {
-                        statusCode = httpResp.statusCode;
-                        raw = httpResp.body;
-                    }
-                    lease.MarkHealthy();
-                }
-            } catch (JdException e) {
-                throw e;
-            } catch (Exception e) {
-                throw new JdException("client.networkError", e.Message, "");
+            long elapsedMs = 0L;
+            string netError = "";
+            bool effectiveTls = this.transport.UseTls && !this.transport.IsPlainHttp;
+            bool sent = await this.transport.TrySendOnceAsync(
+                this.transport.Host, this.transport.Port, effectiveTls,
+                "POST", this.path, JdClient.FormContentType, body,
+                out statusCode, out raw, out elapsedMs, out netError);
+            if (!sent) {
+                this.transport.EmitTrace("POST", this.path, statusCode, elapsedMs, attempt, "client.networkError");
+                throw new JdException("client.networkError", netError, "");
             }
 
             JdResponse resp = null;
@@ -184,44 +197,37 @@ public class JdClient : IDisposable {
             } catch (JdException e) {
                 failure = e;
             }
+
             if (statusCode < 200 || statusCode >= 300) {
                 if (resp != null || failure.Code == "client.badResponse") {
-                    throw new JdException("http." + Convert.ToString(statusCode),
-                        "HTTP " + Convert.ToString(statusCode), raw);
+                    string httpTag = "http." + Convert.ToString(statusCode);
+                    this.transport.EmitTrace("POST", this.path, statusCode, elapsedMs, attempt, httpTag);
+                    throw new JdException(httpTag, "HTTP " + Convert.ToString(statusCode), raw);
                 }
             }
-            if (resp != null) { return resp; }
-            if (failure.Code != "66" || attempt >= this.maxRetries) {
+
+            if (resp != null) {
+                this.transport.EmitTrace("POST", this.path, statusCode, elapsedMs, attempt, "");
+                return resp;
+            }
+
+            this.transport.EmitTrace("POST", this.path, statusCode, elapsedMs, attempt, failure.Code);
+
+            if (!tokenRefreshed && this.accessToken.Length > 0 && JdClient.IsTokenExpiredCode(failure.Code)) {
+                string fresh = await this.transport.TryRefreshTokenOnceAsync(this.accessToken);
+                if (fresh.Length > 0) {
+                    this.accessToken = fresh;
+                    tokenRefreshed = true;
+                    continue;
+                }
+            }
+
+            if (failure.Code != "66" || attempt >= this.transport.MaxRetries) {
                 throw failure;
             }
             attempt = attempt + 1;
-            await Task.Delay(attempt * 500);
+            await this.transport.DelayBackoffAsync(attempt);
         }
-    }
-
-    private SdkHttpLease AcquireHttpLease() {
-        ExternalCallPolicy effectivePolicy;
-        if (this.callPolicy != null) {
-            if (this.callPolicy.MaxRedirects() != 0 || this.callPolicy.RetryAttempts() != 0) {
-                throw new JdException("client.invalidPolicy", "京东请求需要关闭重定向和传输层自动重试", "");
-            }
-            effectivePolicy = this.timeoutCustomized
-                ? SdkHttpPolicy.CloneWithTimeout(this.callPolicy, this.timeoutMs)
-                : this.callPolicy;
-        } else {
-            effectivePolicy = ExternalCallPolicy.Default();
-            if (ExternalTargetPolicy.IsLoopback(this.host)) {
-                if (!this.useTls) {
-                    effectivePolicy.AllowLocalHttp();
-                } else {
-                    effectivePolicy.AllowLoopback();
-                }
-            }
-            if (this.timeoutCustomized) {
-                effectivePolicy.TotalTimeout(this.timeoutMs);
-            }
-        }
-        return this.httpPool.Acquire(this.host, this.port, this.useTls, this.timeoutMs, effectivePolicy);
     }
 
     private string BuildBody(JdRequest request) {
@@ -240,8 +246,7 @@ public class JdClient : IDisposable {
     }
 
     private string Timestamp() {
-        return JdClient.FormatTimestamp(DateTime.UtcNow().ToUnixSeconds(),
-                                        this.tzOffsetMinutes);
+        return JdClient.FormatTimestamp(DateTime.UtcNow().ToUnixSeconds(), this.tzOffsetMinutes);
     }
 
     public static string FormatTimestamp(long unixSeconds, int offsetMinutes) {

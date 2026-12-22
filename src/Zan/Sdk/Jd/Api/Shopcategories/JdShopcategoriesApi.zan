@@ -15,10 +15,7 @@ public class JdShopcategoriesApi {
 
     // 执行 <c>jingdong.shopcategories.read.findShopCategoriesByWareId</c>。
     public async JdResult<List<string>> ReadFindShopCategoriesByWareIdAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.shopcategories.read.findShopCategoriesByWareId"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.shopcategories.read.findShopCategoriesByWareId"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<List<string>>.Unwrap(raw, "shopCategories");
+        return await this.client.ExecuteResultAsync<List<string>>("jingdong.shopcategories.read.findShopCategoriesByWareId", request, "shopCategories");
     }
 
     public async JdResult<List<string>> ReadFindShopCategoriesByWareIdAsync(long wareId) {
@@ -29,10 +26,7 @@ public class JdShopcategoriesApi {
 
     // 执行 <c>jingdong.shopcategories.write.saveWareShopCategories</c>。
     public async JdResult<bool> WriteSaveWareShopCategoriesAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.shopcategories.write.saveWareShopCategories"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.shopcategories.write.saveWareShopCategories"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<bool>.Unwrap(raw, "success");
+        return await this.client.ExecuteResultAsync<bool>("jingdong.shopcategories.write.saveWareShopCategories", request, "success");
     }
 
     public async JdResult<bool> WriteSaveWareShopCategoriesAsync(long wareId, string shopCategory) {

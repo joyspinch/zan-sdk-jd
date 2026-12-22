@@ -15,10 +15,7 @@ public class JdSkuFareTemplateServiceApi {
 
     // 执行 <c>jingdong.SkuFareTemplateService.getTemplates</c>。
     public async JdResult<SkuFareTemplateResult> GetTemplatesAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.SkuFareTemplateService.getTemplates"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.SkuFareTemplateService.getTemplates"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<SkuFareTemplateResult>.Unwrap(raw, "query_skuFareTemplate_result");
+        return await this.client.ExecuteResultAsync<SkuFareTemplateResult>("jingdong.SkuFareTemplateService.getTemplates", request, "query_skuFareTemplate_result");
     }
 
     public async JdResult<SkuFareTemplateResult> GetTemplatesAsync() {

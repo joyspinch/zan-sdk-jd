@@ -15,10 +15,7 @@ public class JdGetPurchaseInfoApi {
 
     // 执行 <c>jingdong.getPurchaseInfo</c>。
     public async JdResult<JmServiceResult> Async(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.getPurchaseInfo"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.getPurchaseInfo"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<JmServiceResult>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<JmServiceResult>("jingdong.getPurchaseInfo", request, "returnType");
     }
 
     public async JdResult<JmServiceResult> Async() {

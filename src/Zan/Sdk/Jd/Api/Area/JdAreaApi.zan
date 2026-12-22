@@ -15,12 +15,7 @@ public class JdAreaApi {
 
     // 执行 <c>jingdong.area.province.get</c>。
     public async AreaProvinceGetResponse ProvinceGetAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.area.province.get"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.area.province.get"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        AreaProvinceGetResponse result = Json.Deserialize<AreaProvinceGetResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return await this.client.ExecuteModelAsync<AreaProvinceGetResponse>("jingdong.area.province.get", request);
     }
 
     public async AreaProvinceGetResponse ProvinceGetAsync() {

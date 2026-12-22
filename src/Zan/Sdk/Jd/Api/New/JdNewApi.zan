@@ -15,10 +15,7 @@ public class JdNewApi {
 
     // 执行 <c>jingdong.new.ware.AttributeGroups.query</c>。
     public async JdResult<List<string>> WareAttributeGroupsQueryAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.new.ware.AttributeGroups.query"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.new.ware.AttributeGroups.query"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<List<string>>.Unwrap(raw, "resultset");
+        return await this.client.ExecuteResultAsync<List<string>>("jingdong.new.ware.AttributeGroups.query", request, "resultset");
     }
 
     public async JdResult<List<string>> WareAttributeGroupsQueryAsync(string id) {
@@ -29,10 +26,7 @@ public class JdNewApi {
 
     // 执行 <c>jingdong.new.ware.AttributeValues.query</c>。
     public async JdResult<List<string>> WareAttributeValuesQueryAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.new.ware.AttributeValues.query"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.new.ware.AttributeValues.query"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<List<string>>.Unwrap(raw, "resultset");
+        return await this.client.ExecuteResultAsync<List<string>>("jingdong.new.ware.AttributeValues.query", request, "resultset");
     }
 
     public async JdResult<List<string>> WareAttributeValuesQueryAsync(string id) {
@@ -43,10 +37,7 @@ public class JdNewApi {
 
     // 执行 <c>jingdong.new.ware.Attributes.query</c>。
     public async JdResult<List<string>> WareAttributesQueryAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.new.ware.Attributes.query"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.new.ware.Attributes.query"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<List<string>>.Unwrap(raw, "resultset");
+        return await this.client.ExecuteResultAsync<List<string>>("jingdong.new.ware.Attributes.query", request, "resultset");
     }
 
     public async JdResult<List<string>> WareAttributesQueryAsync(string id) {
@@ -57,10 +48,7 @@ public class JdNewApi {
 
     // 执行 <c>jingdong.new.ware.baseproduct.get</c>。
     public async JdResult<List<string>> WareBaseproductGetAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.new.ware.baseproduct.get"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.new.ware.baseproduct.get"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<List<string>>.Unwrap(raw, "listproductbase_result");
+        return await this.client.ExecuteResultAsync<List<string>>("jingdong.new.ware.baseproduct.get", request, "listproductbase_result");
     }
 
     public async JdResult<List<string>> WareBaseproductGetAsync(string ids, string basefields) {
@@ -72,10 +60,7 @@ public class JdNewApi {
 
     // 执行 <c>jingdong.new.ware.mobilebigfield.get</c>。
     public async JdResult<string> WareMobilebigfieldGetAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.new.ware.mobilebigfield.get"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.new.ware.mobilebigfield.get"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<string>.Unwrap(raw, "result");
+        return await this.client.ExecuteResultAsync<string>("jingdong.new.ware.mobilebigfield.get", request, "result");
     }
 
     public async JdResult<string> WareMobilebigfieldGetAsync(long skuid) {
@@ -86,10 +71,7 @@ public class JdNewApi {
 
     // 执行 <c>jingdong.new.ware.productsortatt.get</c>。
     public async JdResult<List<string>> WareProductsortattGetAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.new.ware.productsortatt.get"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.new.ware.productsortatt.get"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<List<string>>.Unwrap(raw, "resultset");
+        return await this.client.ExecuteResultAsync<List<string>>("jingdong.new.ware.productsortatt.get", request, "resultset");
     }
 
     public async JdResult<List<string>> WareProductsortattGetAsync(long skuid) {
@@ -100,10 +82,7 @@ public class JdNewApi {
 
     // 执行 <c>jingdong.new.ware.sameproductskuids.query</c>。
     public async JdResult<List<string>> WareSameproductskuidsQueryAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.new.ware.sameproductskuids.query"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.new.ware.sameproductskuids.query"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<List<string>>.Unwrap(raw, "result");
+        return await this.client.ExecuteResultAsync<List<string>>("jingdong.new.ware.sameproductskuids.query", request, "result");
     }
 
     public async JdResult<List<string>> WareSameproductskuidsQueryAsync(string id) {
@@ -114,10 +93,7 @@ public class JdNewApi {
 
     // 执行 <c>jingdong.new.ware.vender.skus.query</c>。
     public async JdResult<SearchResult> WareVenderSkusQueryAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.new.ware.vender.skus.query"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.new.ware.vender.skus.query"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<SearchResult>.Unwrap(raw, "search_result");
+        return await this.client.ExecuteResultAsync<SearchResult>("jingdong.new.ware.vender.skus.query", request, "search_result");
     }
 
     public async JdResult<SearchResult> WareVenderSkusQueryAsync(string index) {

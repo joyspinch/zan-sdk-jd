@@ -15,10 +15,7 @@ public class JdJmApi {
 
     // 执行 <c>jingdong.jm.order.getPayUrl</c>。
     public async JdResult<JmServiceResult> OrderGetPayUrlAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.jm.order.getPayUrl"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.jm.order.getPayUrl"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<JmServiceResult>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<JmServiceResult>("jingdong.jm.order.getPayUrl", request, "returnType");
     }
 
 }

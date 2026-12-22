@@ -15,10 +15,7 @@ public class JdTransportApi {
 
     // 执行 <c>jingdong.transport.write.updateWareTransportId</c>。
     public async JdResult<bool> WriteUpdateWareTransportIdAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.transport.write.updateWareTransportId"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.transport.write.updateWareTransportId"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<bool>.Unwrap(raw, "success");
+        return await this.client.ExecuteResultAsync<bool>("jingdong.transport.write.updateWareTransportId", request, "success");
     }
 
     public async JdResult<bool> WriteUpdateWareTransportIdAsync(long wareId, long transportId) {

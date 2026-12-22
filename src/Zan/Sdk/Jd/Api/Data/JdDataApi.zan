@@ -15,10 +15,7 @@ public class JdDataApi {
 
     // 执行 <c>jingdong.data.vender.common.query</c>。
     public async JdResult<ServiceResponse> VenderCommonQueryAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.data.vender.common.query"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.data.vender.common.query"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<ServiceResponse>.Unwrap(raw, "response");
+        return await this.client.ExecuteResultAsync<ServiceResponse>("jingdong.data.vender.common.query", request, "response");
     }
 
     public async JdResult<ServiceResponse> VenderCommonQueryAsync(string method, string inputPara) {

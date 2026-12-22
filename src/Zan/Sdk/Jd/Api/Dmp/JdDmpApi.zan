@@ -15,18 +15,12 @@ public class JdDmpApi {
 
     // 执行 <c>jingdong.dmp.common.crowd.query</c>。
     public async JdResult<JsonCommonResponseResourceList> CommonCrowdQueryAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.dmp.common.crowd.query"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.dmp.common.crowd.query"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<JsonCommonResponseResourceList>.Unwrap(raw, "data");
+        return await this.client.ExecuteResultAsync<JsonCommonResponseResourceList>("jingdong.dmp.common.crowd.query", request, "data");
     }
 
     // 执行 <c>jingdong.dmp.common.smartcrowd.get</c>。
     public async JdResult<JsonCommonResponse> CommonSmartcrowdGetAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.dmp.common.smartcrowd.get"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.dmp.common.smartcrowd.get"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<JsonCommonResponse>.Unwrap(raw, "data");
+        return await this.client.ExecuteResultAsync<JsonCommonResponse>("jingdong.dmp.common.smartcrowd.get", request, "data");
     }
 
     public async JdResult<JsonCommonResponse> CommonSmartcrowdGetAsync(string accessPin, string authType) {
@@ -38,18 +32,12 @@ public class JdDmpApi {
 
     // 执行 <c>jingdong.dmp.new.crowd.add</c>。
     public async JdResult<JsonCommonResponseCrowdAdd> NewCrowdAddAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.dmp.new.crowd.add"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.dmp.new.crowd.add"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<JsonCommonResponseCrowdAdd>.Unwrap(raw, "data");
+        return await this.client.ExecuteResultAsync<JsonCommonResponseCrowdAdd>("jingdong.dmp.new.crowd.add", request, "data");
     }
 
     // 执行 <c>jingdong.dmp.new.crowd.del</c>。
     public async JdResult<JsonCommonResponseCrowdDel> NewCrowdDelAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.dmp.new.crowd.del"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.dmp.new.crowd.del"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<JsonCommonResponseCrowdDel>.Unwrap(raw, "data");
+        return await this.client.ExecuteResultAsync<JsonCommonResponseCrowdDel>("jingdong.dmp.new.crowd.del", request, "data");
     }
 
     public async JdResult<JsonCommonResponseCrowdDel> NewCrowdDelAsync(string accessPin, string authType, string crowdIds) {
@@ -62,10 +50,7 @@ public class JdDmpApi {
 
     // 执行 <c>jingdong.dmp.new.crowd.detail</c>。
     public async JdResult<JsonCommonResponseCrowdDetail> NewCrowdDetailAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.dmp.new.crowd.detail"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.dmp.new.crowd.detail"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<JsonCommonResponseCrowdDetail>.Unwrap(raw, "data");
+        return await this.client.ExecuteResultAsync<JsonCommonResponseCrowdDetail>("jingdong.dmp.new.crowd.detail", request, "data");
     }
 
     public async JdResult<JsonCommonResponseCrowdDetail> NewCrowdDetailAsync(string accessPin, string authType, long crowdId) {
@@ -78,10 +63,7 @@ public class JdDmpApi {
 
     // 执行 <c>jingdong.dmp.new.crowd.estimateCrowdNumByCrowdId</c>。
     public async JdResult<JsonCommonResponse> NewCrowdEstimateCrowdNumByCrowdIdAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.dmp.new.crowd.estimateCrowdNumByCrowdId"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.dmp.new.crowd.estimateCrowdNumByCrowdId"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<JsonCommonResponse>.Unwrap(raw, "data");
+        return await this.client.ExecuteResultAsync<JsonCommonResponse>("jingdong.dmp.new.crowd.estimateCrowdNumByCrowdId", request, "data");
     }
 
     public async JdResult<JsonCommonResponse> NewCrowdEstimateCrowdNumByCrowdIdAsync(long crowdId, string accessPin, string authType) {
@@ -94,26 +76,17 @@ public class JdDmpApi {
 
     // 执行 <c>jingdong.dmp.new.resource.list</c>。
     public async JdResult<JsonCommonResponseResourceList> NewResourceListAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.dmp.new.resource.list"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.dmp.new.resource.list"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<JsonCommonResponseResourceList>.Unwrap(raw, "data");
+        return await this.client.ExecuteResultAsync<JsonCommonResponseResourceList>("jingdong.dmp.new.resource.list", request, "data");
     }
 
     // 执行 <c>jingdong.dmp.new.tag.detail</c>。
     public async JdResult<JsonCommonResponseTagDetail> NewTagDetailAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.dmp.new.tag.detail"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.dmp.new.tag.detail"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<JsonCommonResponseTagDetail>.Unwrap(raw, "data");
+        return await this.client.ExecuteResultAsync<JsonCommonResponseTagDetail>("jingdong.dmp.new.tag.detail", request, "data");
     }
 
     // 执行 <c>jingdong.dmp.new.tag.info.skus</c>。
     public async JdResult<JsonCommonResponse> NewTagInfoSkusAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.dmp.new.tag.info.skus"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.dmp.new.tag.info.skus"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<JsonCommonResponse>.Unwrap(raw, "data");
+        return await this.client.ExecuteResultAsync<JsonCommonResponse>("jingdong.dmp.new.tag.info.skus", request, "data");
     }
 
     public async JdResult<JsonCommonResponse> NewTagInfoSkusAsync(string accessPin, string authType, long skuIds, int type) {
@@ -127,26 +100,17 @@ public class JdDmpApi {
 
     // 执行 <c>jingdong.dmp.new.tag.list.v1</c>。
     public async JdResult<JsonCommonResponse> NewTagListV1Async(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.dmp.new.tag.list.v1"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.dmp.new.tag.list.v1"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<JsonCommonResponse>.Unwrap(raw, "data");
+        return await this.client.ExecuteResultAsync<JsonCommonResponse>("jingdong.dmp.new.tag.list.v1", request, "data");
     }
 
     // 执行 <c>jingdong.dmp.new.tag.recommend.category</c>。
     public async JdResult<JsonCommonResponse> NewTagRecommendCategoryAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.dmp.new.tag.recommend.category"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.dmp.new.tag.recommend.category"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<JsonCommonResponse>.Unwrap(raw, "data");
+        return await this.client.ExecuteResultAsync<JsonCommonResponse>("jingdong.dmp.new.tag.recommend.category", request, "data");
     }
 
     // 执行 <c>jingdong.dmp.new.tag.set.detail</c>。
     public async JdResult<JsonCommonResponseTagSetDetail> NewTagSetDetailAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.dmp.new.tag.set.detail"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.dmp.new.tag.set.detail"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<JsonCommonResponseTagSetDetail>.Unwrap(raw, "data");
+        return await this.client.ExecuteResultAsync<JsonCommonResponseTagSetDetail>("jingdong.dmp.new.tag.set.detail", request, "data");
     }
 
 }

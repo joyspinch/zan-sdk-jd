@@ -15,10 +15,7 @@ public class JdTest774Api {
 
     // 执行 <c>jingdong.test774</c>。
     public async JdResult<TestResult> Async(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.test774"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.test774"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<TestResult>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<TestResult>("jingdong.test774", request, "returnType");
     }
 
     public async JdResult<TestResult> Async(string param1) {

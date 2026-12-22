@@ -15,10 +15,7 @@ public class JdJztApi {
 
     // 执行 <c>jingdong.jzt.findAllSubPins</c>。
     public async JdResult<DailiSoaResult> FindAllSubPinsAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.jzt.findAllSubPins"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.jzt.findAllSubPins"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<DailiSoaResult>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<DailiSoaResult>("jingdong.jzt.findAllSubPins", request, "returnType");
     }
 
     public async JdResult<DailiSoaResult> FindAllSubPinsAsync() {

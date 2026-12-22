@@ -15,10 +15,7 @@ public class JdPopApi {
 
     // 执行 <c>jingdong.pop.afs.priceprotect.detail</c>。
     public async JdResult<PublicResult> AfsPriceprotectDetailAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.pop.afs.priceprotect.detail"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.pop.afs.priceprotect.detail"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<PublicResult>.Unwrap(raw, "response");
+        return await this.client.ExecuteResultAsync<PublicResult>("jingdong.pop.afs.priceprotect.detail", request, "response");
     }
 
     public async JdResult<PublicResult> AfsPriceprotectDetailAsync(int pricePrtctType, long uuid) {
@@ -30,10 +27,7 @@ public class JdPopApi {
 
     // 执行 <c>jingdong.pop.crm.getShopRuleType</c>。
     public async JdResult<ReturnResult> CrmGetShopRuleTypeAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.pop.crm.getShopRuleType"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.pop.crm.getShopRuleType"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<ReturnResult>.Unwrap(raw, "returnResult");
+        return await this.client.ExecuteResultAsync<ReturnResult>("jingdong.pop.crm.getShopRuleType", request, "returnResult");
     }
 
     public async JdResult<ReturnResult> CrmGetShopRuleTypeAsync() {
@@ -42,10 +36,7 @@ public class JdPopApi {
 
     // 执行 <c>jingdong.pop.crm.membertype.getType</c>。
     public async JdResult<ReturnResult> CrmMembertypeGetTypeAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.pop.crm.membertype.getType"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.pop.crm.membertype.getType"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<ReturnResult>.Unwrap(raw, "returnResult");
+        return await this.client.ExecuteResultAsync<ReturnResult>("jingdong.pop.crm.membertype.getType", request, "returnResult");
     }
 
     public async JdResult<ReturnResult> CrmMembertypeGetTypeAsync() {
@@ -54,10 +45,7 @@ public class JdPopApi {
 
     // 执行 <c>jingdong.pop.fw.order.listwithpage</c>。
     public async JdResult<PageResult> FwOrderListwithpageAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.pop.fw.order.listwithpage"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.pop.fw.order.listwithpage"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<PageResult>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<PageResult>("jingdong.pop.fw.order.listwithpage", request, "returnType");
     }
 
     public async JdResult<PageResult> FwOrderListwithpageAsync(int pageSize, string fwsPin, int currentPage, string serviceCode) {
@@ -71,10 +59,7 @@ public class JdPopApi {
 
     // 执行 <c>jingdong.pop.jm.center.user.getOpenId</c>。
     public async JdResult<Result> JmCenterUserGetOpenIdAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.pop.jm.center.user.getOpenId"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.pop.jm.center.user.getOpenId"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<Result>.Unwrap(raw, "returnType");
+        return await this.client.ExecuteResultAsync<Result>("jingdong.pop.jm.center.user.getOpenId", request, "returnType");
     }
 
     public async JdResult<Result> JmCenterUserGetOpenIdAsync(string source, string token) {
@@ -86,10 +71,7 @@ public class JdPopApi {
 
     // 执行 <c>jingdong.pop.order.enGet</c>。
     public async JdResult<OrderResult> OrderEnGetAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.pop.order.enGet"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.pop.order.enGet"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<OrderResult>.Unwrap(raw, "orderDetailInfo");
+        return await this.client.ExecuteResultAsync<OrderResult>("jingdong.pop.order.enGet", request, "orderDetailInfo");
     }
 
     public async JdResult<OrderResult> OrderEnGetAsync(string orderState, string optionalFields, string orderId) {
@@ -102,18 +84,12 @@ public class JdPopApi {
 
     // 执行 <c>jingdong.pop.order.enSearch</c>。
     public async JdResult<OrderListResult> OrderEnSearchAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.pop.order.enSearch"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.pop.order.enSearch"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<OrderListResult>.Unwrap(raw, "searchorderinfo_result");
+        return await this.client.ExecuteResultAsync<OrderListResult>("jingdong.pop.order.enSearch", request, "searchorderinfo_result");
     }
 
     // 执行 <c>jingdong.pop.order.encryptMobileNum</c>。
     public async JdResult<ResponseData> OrderEncryptMobileNumAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.pop.order.encryptMobileNum"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.pop.order.encryptMobileNum"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<ResponseData>.Unwrap(raw, "result");
+        return await this.client.ExecuteResultAsync<ResponseData>("jingdong.pop.order.encryptMobileNum", request, "result");
     }
 
     public async JdResult<ResponseData> OrderEncryptMobileNumAsync(string mobile) {
@@ -124,34 +100,22 @@ public class JdPopApi {
 
     // 执行 <c>jingdong.pop.order.fbp.search</c>。
     public async JdResult<OrderInfoResult> OrderFbpSearchAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.pop.order.fbp.search"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.pop.order.fbp.search"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<OrderInfoResult>.Unwrap(raw, "searchfbporderinfo_result");
+        return await this.client.ExecuteResultAsync<OrderInfoResult>("jingdong.pop.order.fbp.search", request, "searchfbporderinfo_result");
     }
 
     // 执行 <c>jingdong.pop.order.get</c>。
     public async JdResult<OrderResult> OrderGetAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.pop.order.get"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.pop.order.get"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<OrderResult>.Unwrap(raw, "orderDetailInfo");
+        return await this.client.ExecuteResultAsync<OrderResult>("jingdong.pop.order.get", request, "orderDetailInfo");
     }
 
     // 执行 <c>jingdong.pop.order.getmobilelist</c>。
     public async JdResult<ResponseData> OrderGetmobilelistAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.pop.order.getmobilelist"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.pop.order.getmobilelist"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<ResponseData>.Unwrap(raw, "result");
+        return await this.client.ExecuteResultAsync<ResponseData>("jingdong.pop.order.getmobilelist", request, "result");
     }
 
     // 执行 <c>jingdong.pop.order.modifyVenderRemark</c>。
     public async JdResult<OperatorResult> OrderModifyVenderRemarkAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.pop.order.modifyVenderRemark"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.pop.order.modifyVenderRemark"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<OperatorResult>.Unwrap(raw, "modifyvenderremark_result");
+        return await this.client.ExecuteResultAsync<OperatorResult>("jingdong.pop.order.modifyVenderRemark", request, "modifyvenderremark_result");
     }
 
     public async JdResult<OperatorResult> OrderModifyVenderRemarkAsync(long orderId, string flag, string remark) {
@@ -164,28 +128,17 @@ public class JdPopApi {
 
     // 执行 <c>jingdong.pop.order.search</c>。
     public async JdResult<OrderListResult> OrderSearchAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.pop.order.search"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.pop.order.search"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<OrderListResult>.Unwrap(raw, "searchorderinfo_result");
+        return await this.client.ExecuteResultAsync<OrderListResult>("jingdong.pop.order.search", request, "searchorderinfo_result");
     }
 
     // 执行 <c>jingdong.pop.PopCommentJsfService.getVenderCommentsForJos</c>。
     public async PopPopCommentJsfServiceGetVenderCommentsForJosResponse PopCommentJsfServiceGetVenderCommentsForJosAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.pop.PopCommentJsfService.getVenderCommentsForJos"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.pop.PopCommentJsfService.getVenderCommentsForJos"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        PopPopCommentJsfServiceGetVenderCommentsForJosResponse result = Json.Deserialize<PopPopCommentJsfServiceGetVenderCommentsForJosResponse>(raw.Data);
-        result.Raw = raw.Raw;
-        return result;
+        return await this.client.ExecuteModelAsync<PopPopCommentJsfServiceGetVenderCommentsForJosResponse>("jingdong.pop.PopCommentJsfService.getVenderCommentsForJos", request);
     }
 
     // 执行 <c>jingdong.pop.vender.cener.venderBrand.query</c>。
     public async JdResult<List<string>> VenderCenerVenderBrandQueryAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.pop.vender.cener.venderBrand.query"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.pop.vender.cener.venderBrand.query"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<List<string>>.Unwrap(raw, "brandList");
+        return await this.client.ExecuteResultAsync<List<string>>("jingdong.pop.vender.cener.venderBrand.query", request, "brandList");
     }
 
     public async JdResult<List<string>> VenderCenerVenderBrandQueryAsync(string name) {

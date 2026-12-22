@@ -15,10 +15,7 @@ public class JdAdwordsApi {
 
     // 执行 <c>jingdong.adwords.read.findAdWordsByWareId</c>。
     public async JdResult<AdWords> ReadFindAdWordsByWareIdAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.adwords.read.findAdWordsByWareId"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.adwords.read.findAdWordsByWareId"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<AdWords>.Unwrap(raw, "adWords");
+        return await this.client.ExecuteResultAsync<AdWords>("jingdong.adwords.read.findAdWordsByWareId", request, "adWords");
     }
 
     public async JdResult<AdWords> ReadFindAdWordsByWareIdAsync(long wareId) {
@@ -29,10 +26,7 @@ public class JdAdwordsApi {
 
     // 执行 <c>jingdong.adwords.write.updateWareAdWords</c>。
     public async JdResult<bool> WriteUpdateWareAdWordsAsync(JdRequest request) {
-        if (request == null) { request = new JdRequest("jingdong.adwords.write.updateWareAdWords"); }
-        else if (request.ApiName == null || request.ApiName.Length == 0) { request.ApiName = "jingdong.adwords.write.updateWareAdWords"; }
-        JdResponse raw = await this.client.ExecuteAsync(request);
-        return JdResult<bool>.Unwrap(raw, "success");
+        return await this.client.ExecuteResultAsync<bool>("jingdong.adwords.write.updateWareAdWords", request, "success");
     }
 
     public async JdResult<bool> WriteUpdateWareAdWordsAsync(long wareId, string url, string urlWords, string words) {

@@ -1,66 +1,59 @@
 using System;
 using Zan.Json;
+using Zan.Sdk.Core;
 
 namespace Zan.Sdk.Jd;
 
-// 京东开放平台裸请求（API 名 + 业务参数），所有业务字段通过 JsonValue 构建。
-// 空串会被忽略（京东网关不接受空参数）。
+// 京东开放平台业务请求（委托 SdkParams 维护参数，自动忽略空串并保持 64 位整数精度）。
 public class JdRequest {
     public string ApiName;
     public string ApiVersion;
 
-    JsonValue param;
+    private SdkParams parameters;
 
-    public JdRequest() {
-        this.ApiName = "";
-        this.ApiVersion = "2.0";
-        this.param = JsonValue.NewObject();
-    }
+    public JdRequest() : this("") {}
 
     public JdRequest(string apiName) {
-        this.ApiName = apiName;
+        this.ApiName = apiName != null ? apiName : "";
         this.ApiVersion = "2.0";
-        this.param = JsonValue.NewObject();
+        this.parameters = new SdkParams();
     }
 
     public JdRequest Set(string key, string paramValue) {
-        if (key == null || key.Length == 0 || paramValue == null || paramValue.Length == 0) { return this; }
-        this.param.Set(key, JsonValue.NewStr(paramValue));
+        this.parameters.Set(key, paramValue, true);
         return this;
     }
 
     public JdRequest SetInt(string key, int paramValue) {
-        if (key == null || key.Length == 0) { return this; }
-        this.param.Set(key, JsonValue.NewNum(Convert.ToString(paramValue)));
+        this.parameters.SetInt(key, paramValue);
         return this;
     }
 
-    // 64 位整数（wareId / skuId / orderId 不能走 int 通道截断）。
     public JdRequest SetLong(string key, long paramValue) {
-        if (key == null || key.Length == 0) { return this; }
-        this.param.Set(key, JsonValue.NewNum(Convert.ToString(paramValue)));
+        this.parameters.SetLong(key, paramValue);
         return this;
     }
 
     public JdRequest SetBool(string key, bool paramValue) {
-        if (key == null || key.Length == 0) { return this; }
-        this.param.Set(key, JsonValue.NewBool(paramValue));
+        this.parameters.SetBool(key, paramValue);
         return this;
     }
 
     public JdRequest SetValue(string key, JsonValue paramValue) {
-        if (key == null || key.Length == 0 || paramValue == null) { return this; }
-        this.param.Set(key, paramValue);
+        this.parameters.SetRaw(key, paramValue);
         return this;
     }
 
     public JdRequest SetDouble(string key, double paramValue) {
-        if (key == null || key.Length == 0) { return this; }
-        this.param.Set(key, JsonValue.NewNum(Convert.ToString(paramValue)));
+        this.parameters.SetDouble(key, paramValue);
         return this;
     }
 
+    internal SdkParams Params() {
+        return this.parameters;
+    }
+
     public string ParamJson() {
-        return this.param.ToJson();
+        return this.parameters.ToJson();
     }
 }
